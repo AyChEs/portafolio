@@ -382,10 +382,11 @@ pre .c{color:#6B7690}
 .chead h1{max-width:16ch}
 .hero-shot.diag{padding:30px}.hero-shot.diag svg{width:100%;max-width:760px;height:auto;margin:0 auto;display:block}
 .extra{display:grid;gap:var(--sp-3);padding-bottom:var(--blk)}.extra .fig{margin:0;padding:12px}.extra img{width:100%;height:auto;border-radius:10px;display:block}
+.extra video{width:100%;height:auto;border-radius:10px;display:block;background:#04060F}.case-vid{margin-top:var(--sp-3);padding-bottom:0}
 .shots .grp{margin-bottom:var(--sp-4)}.shots .grp .sub{margin:0 0 14px}
 .shots .sg{display:grid;gap:var(--sp-3);margin-bottom:var(--sp-3)}
 .shots .sg.phones{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:start}
-.shots .fig.phone{display:flex;flex-direction:column;align-items:center}.shots .fig.phone img{max-width:320px}
+.shots .fig.phone{display:flex;flex-direction:column;align-items:center}.shots .fig.phone img,.shots .fig.phone video{max-width:320px}
 .d .out{margin-top:2px}
 .out{margin:0;padding-left:20px;color:var(--mut)}.out li{margin:0 0 8px}
 .sub{font:800 20px/1.3 "Plus Jakarta Sans Variable";letter-spacing:-.02em;margin:26px 0 10px}

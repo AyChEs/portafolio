@@ -31,9 +31,9 @@ export const UI: Pair<Record<string, string>> = {
     leadStrong: 'Desarrollador full-stack.',
     lead: 'Construyo aplicaciones web completas, del backend a la interfaz, y cuido especialmente lo que no puede fallar.',
     whatIDo: '// lo que hago',
-    proof1: 'Código en producción desde 2025', proof2: '4 casos, 2 con código y demo públicos', proof3: 'Trabajo en ES · CA · AR · EN',
+    proof1: 'Código en producción desde 2025', proof2: '5 casos, 2 con código y demo públicos', proof3: 'Trabajo en ES · CA · AR · EN',
     casesKicker: '01 · proyectos', casesTitle: 'Casos',
-    casesIntro: 'Cuatro proyectos con el problema, lo que decidí y por qué. Cada uno tiene su página con el detalle.',
+    casesIntro: 'Cinco proyectos con el problema, lo que decidí y por qué. Cada uno tiene su página con el detalle.',
     problem: 'problema', decision: 'decisión', result: 'resultado',
     readCase: 'Leer el caso', code: 'Código', demo: 'Demo',
     stackKicker: '02 · stack', stackTitle: 'Stack',
@@ -69,9 +69,9 @@ export const UI: Pair<Record<string, string>> = {
     leadStrong: 'Full-stack developer.',
     lead: 'I build complete web applications, from the backend to the interface, and I take special care with the parts that cannot fail.',
     whatIDo: '// what I do',
-    proof1: 'Code in production since 2025', proof2: '4 case studies, 2 with public code and demo', proof3: 'I work in ES · CA · AR · EN',
+    proof1: 'Code in production since 2025', proof2: '5 case studies, 2 with public code and demo', proof3: 'I work in ES · CA · AR · EN',
     casesKicker: '01 · projects', casesTitle: 'Case studies',
-    casesIntro: 'Four projects: the problem, what I decided and why. Each one has its own page with the details.',
+    casesIntro: 'Five projects: the problem, what I decided and why. Each one has its own page with the details.',
     problem: 'problem', decision: 'decision', result: 'result',
     readCase: 'Read the case', code: 'Code', demo: 'Demo',
     stackKicker: '02 · stack', stackTitle: 'Stack',
@@ -226,9 +226,11 @@ export const KEYBOARD: Key[][] = [
 
 // Casos. `slug` cambia por idioma para que cada URL esté en su idioma.
 // Captura dentro de una decisión. `phone` las agrupa en una fila de pantallas de móvil.
-export type Shot = { src: string; alt: Pair<string>; w: number; h: number; phone?: boolean };
+// Con `video`, la captura es un vídeo y `src` es su póster (el primer fotograma).
+export type Shot = { src: string; alt: Pair<string>; w: number; h: number; phone?: boolean; video?: string };
 // `what` es lo que hice; el resto de campos son opcionales (los casos antiguos solo usan `what` y `why`).
-export type Decision = { t: string; problem?: string; what?: string; why?: string; detail?: string; check?: string; review?: string; items?: string[]; shots?: Shot[] };
+// `shotsT` titula su grupo en «Capturas» cuando no debe llevar el título de la decisión.
+export type Decision = { t: string; problem?: string; what?: string; why?: string; detail?: string; check?: string; review?: string; items?: string[]; shots?: Shot[]; shotsT?: string };
 
 export type Case = {
   id: string;
@@ -240,7 +242,7 @@ export type Case = {
   decision: Pair<string>;
   result: Pair<string>;
   tags: string[];
-  visual: { type: 'diagram' } | { type: 'shot'; src: string; alt: Pair<string>; extra?: { src: string; alt: Pair<string> }[] };
+  visual: { type: 'diagram' } | { type: 'shot'; src: string; alt: Pair<string>; extra?: { src: string; alt: Pair<string> }[]; video?: { src: string; poster: string; w: number; h: number; caption: Pair<string> } };
   meta: { role: Pair<string>; year: string; code?: string; demo?: string };
   context: Pair<string[]>;
   decisions: Pair<Decision[]>;
@@ -266,6 +268,37 @@ const SHOTS_A11Y: Shot[] = [
 const SHOTS_MOBILE: Shot[] = [
   { src: '/img/proyectos/lacomu-actividades-movil.webp', w: 585, h: 1129, phone: true, alt: { es: 'Lista de actividades en el móvil, en filas compactas con unas cinco por pantalla', en: 'Activities list on mobile, in compact rows with about five per screen' } },
   { src: '/img/proyectos/lacomu-mapa-movil.webp', w: 585, h: 1174, phone: true, alt: { es: 'Mapa en el móvil con una sola barra arriba, la leyenda de capas y el botón de filtros', en: 'Map on mobile with a single bar on top, the layers legend and the filters button' } },
+];
+
+// Capturas del caso Joves Units del Poble-sec (el texto alternativo es también el pie).
+const J = '/img/proyectos/jups-';
+const SHOTS_JUPS_START: Shot[] = [
+  { src: J + 'antes-blog.webp', w: 1920, h: 1080, alt: { es: 'El blog: mucho contenido, difícil de encontrar', en: 'The blog: a lot of content, hard to find' } },
+  { src: J + 'antes-beta.webp', w: 1920, h: 1080, alt: { es: 'La beta: un primer paso, con diseño genérico y un solo idioma', en: 'The beta: a first step, with a generic design and a single language' } },
+  { src: J + 'logo-montjuic.webp', w: 1920, h: 1080, alt: { es: 'El logo es el perfil de Montjuïc: el contorno se convierte en el hilo del recorrido', en: 'The logo is the outline of Montjuïc: the contour becomes the thread of the journey' } },
+  { src: J + 'sistema-visual.webp', w: 1920, h: 1080, alt: { es: 'Paleta, tipografía y los nueve emblemas de los proyectos', en: 'Palette, typography and the nine project emblems' } },
+];
+const SHOTS_JUPS_HOME: Shot[] = [
+  { src: J + 'escena-1-llegada.webp', w: 1920, h: 1080, alt: { es: 'Escena del barrio, capítulo 1: el hilo sube por la maqueta hacia Montjuïc', en: 'Neighbourhood scene, chapter 1: the thread climbs the model towards Montjuïc' } },
+  { src: J + 'escena-2-quienes.webp', w: 1920, h: 1080, alt: { es: 'Escena del barrio, capítulo 2: quiénes son, con fotos reales de la entidad', en: 'Neighbourhood scene, chapter 2: who they are, with real photos of the association' } },
+  { src: J + 'escena-3-transicion.webp', w: 1920, h: 1080, alt: { es: 'Paso entre capítulos: la cámara entra en la pista del barrio', en: 'Transition between chapters: the camera enters the neighbourhood court' } },
+  { src: J + 'escena-4-proyectos.webp', w: 1920, h: 1080, alt: { es: 'Escena del barrio, capítulo 3: los proyectos, cada uno con su emblema', en: 'Neighbourhood scene, chapter 3: the projects, each with its emblem' } },
+  { src: J + 'escena-5-solidaridad.webp', w: 1920, h: 1080, alt: { es: 'Escena del barrio: el proyecto solidario de pozos en Togo', en: 'Neighbourhood scene: the solidarity project building wells in Togo' } },
+  { src: J + 'escena-6-participa.webp', w: 1920, h: 1080, alt: { es: 'Último capítulo: la cima de Montjuïc y la invitación a participar', en: 'Final chapter: the top of Montjuïc and the invitation to take part' } },
+];
+const SHOTS_JUPS_PAGES: Shot[] = [
+  { src: J + 'qui-som.webp', w: 1440, h: 900, alt: { es: 'Qui som', en: 'Qui som (About us)' } },
+  { src: J + 'proyectos.webp', w: 1440, h: 900, alt: { es: 'Projectes: fichas iguales para los ocho proyectos', en: 'Projectes: matching cards for the eight projects' } },
+  { src: J + 'actualidad.webp', w: 1440, h: 900, alt: { es: 'Actualitat: las noticias migradas del blog', en: 'Actualitat: the news migrated from the blog' } },
+  { src: J + 'transparencia.webp', w: 1440, h: 900, alt: { es: 'Transparència: documentos y estado de cada informe', en: 'Transparència: documents and the status of each report' } },
+  { src: J + 'participa.webp', w: 1440, h: 900, alt: { es: 'Participa: hacerse socio, voluntariado, donar y contacto', en: 'Participa: becoming a member, volunteering, donating and contact' } },
+];
+const SHOTS_JUPS_MOBILE: Shot[] = [
+  { src: J + 'portada-movil.webp', video: '/video/jups-recorrido-movil.mp4', w: 540, h: 1168, phone: true, alt: { es: 'Recorrido por la portada en móvil (14 s)', en: 'Walk through the home page on mobile (14 s)' } },
+  { src: J + 'escenas-movil.webp', w: 1330, h: 924, alt: { es: 'Tres escenas de la portada en móvil, con encuadre vertical', en: 'Three home page scenes on mobile, with vertical framing' } },
+  { src: J + 'portada-movil.webp', w: 390, h: 844, phone: true, alt: { es: 'Portada en móvil', en: 'Home page on mobile' } },
+  { src: J + 'proyectos-movil.webp', w: 390, h: 844, phone: true, alt: { es: 'Projectes en móvil', en: 'Projectes on mobile' } },
+  { src: J + 'participa-movil.webp', w: 390, h: 844, phone: true, alt: { es: 'Participa en móvil', en: 'Participa on mobile' } },
 ];
 
 export const CASES: Case[] = [
@@ -631,6 +664,138 @@ export const CASES: Case[] = [
       en: [
         'Redesigning without being able to touch the logo, colours or copy forces you to work on structure, rhythm and motion.',
         'Splitting the work into small pull requests let the team review it without fear.',
+      ],
+    },
+  },
+  {
+    id: 'jups',
+    slug: { es: 'jups', en: 'jups' },
+    kicker: { es: 'caso 05 · Asociación juvenil · Joves Units del Poble-sec', en: 'case 05 · Youth association · Joves Units del Poble-sec' },
+    title: { es: 'Un barrio que se recorre con el scroll.', en: 'A neighbourhood you travel through as you scroll.' },
+    summary: {
+      es: 'Rediseño completo de la web de Joves Units del Poble-sec, una asociación juvenil de Barcelona: estudio de marca, dirección de arte, portada narrativa, páginas interiores, migración del blog y tres idiomas.',
+      en: 'A full redesign of the website of Joves Units del Poble-sec, a youth association in Barcelona: brand study, art direction, a narrative home page, inner pages, blog migration and three languages.',
+    },
+    problem: {
+      es: 'Un blog con mucho contenido y difícil de encontrar, y una beta genérica en un solo idioma.',
+      en: 'A blog with a lot of content that was hard to find, and a generic beta in a single language.',
+    },
+    decision: {
+      es: 'Convertir el perfil de Montjuïc del logo en el hilo de un recorrido continuo por el barrio.',
+      en: 'Turning the outline of Montjuïc in the logo into the thread of a continuous journey through the neighbourhood.',
+    },
+    result: {
+      es: 'Portada en ocho capítulos, seis destinos claros, 208 noticias del blog migradas y la web en catalán, castellano e inglés.',
+      en: 'A home page in eight chapters, six clear destinations, 208 blog posts migrated and the site in Catalan, Spanish and English.',
+    },
+    tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Lenis', 'Vitest', 'Playwright', 'Cloudflare Workers'],
+    visual: {
+      type: 'shot',
+      src: '/img/proyectos/jups-portada.webp',
+      alt: { es: 'Portada de Joves Units del Poble-sec: el titular «El jovent transforma el barri.» sobre una maqueta de papel del barrio con un hilo amarillo que sube hasta Montjuïc', en: 'Joves Units del Poble-sec home page: the headline «El jovent transforma el barri.» over a paper model of the neighbourhood with a yellow thread climbing to Montjuïc' },
+      video: {
+        src: '/video/jups-recorrido-escritorio.mp4', poster: '/img/proyectos/jups-escena-1-llegada.webp', w: 1280, h: 720,
+        caption: { es: 'Recorrido por la portada en escritorio, del barrio a la cima de Montjuïc', en: 'Walk through the home page on desktop, from the neighbourhood to the top of Montjuïc' },
+      },
+    },
+    meta: {
+      role: { es: 'Diseño y desarrollo front-end, del estudio de marca a la entrega', en: 'Front-end design and development, from brand study to delivery' },
+      year: '2026',
+    },
+    context: {
+      es: [
+        'Joves Units del Poble-sec es una asociación juvenil del barrio, nacida en 2019: deporte, huerto, robótica, encuentros comunitarios y un proyecto solidario de pozos de agua en Togo.',
+        'El presidente me pidió un rediseño completo con un nivel visual concreto. Me dio tres webs de referencia y un método: estudio de marca, un mundo ilustrado, tipografía y colores propios, y un scroll que encadene las secciones. Además del aspecto visual, el encargo incluía secciones claras, textos para cada proyecto, pasar el blog a la web y tenerla en tres idiomas.',
+        'Trabajé sobre el repositorio de la entidad. El logo se conserva tal cual y no invento cifras, premios ni testimonios: todo el contenido sale de sus documentos. El código no es público.',
+      ],
+      en: [
+        'Joves Units del Poble-sec is a youth association in the neighbourhood, founded in 2019: sport, a vegetable garden, robotics, community gatherings and a solidarity project building water wells in Togo.',
+        'The president asked me for a full redesign with a specific visual standard, along with three reference websites and a method: a brand study, an illustrated world, their own typography and colours, and a scroll that links the sections together. Beyond the look, the brief included clear sections, copy for each project, moving the blog into the website and having it in three languages.',
+        'I worked on the association’s repository. The logo stays exactly as it is and I do not invent figures, awards or testimonials: all the content comes from their own documents. The code is not public.',
+      ],
+    },
+    decisions: {
+      es: [
+        { t: 'La marca ya tenía la respuesta',
+          problem: 'Sin sistema de marca: ni paleta, ni tipografía, ni un lenguaje visual propio.',
+          what: 'Partir del logo. Su silueta es el perfil de Montjuïc, así que ese contorno se convierte en un hilo amarillo que recorre toda la portada. Paleta de cinco colores (papel, piedra, noche, amarillo y azul), Bricolage Grotesque para los títulos, Instrument Sans para el texto y nueve emblemas, uno por proyecto.',
+          why: 'Estudié las tres referencias para entender cómo construyen un relato, no para copiar su apariencia. Las tres coinciden en lo mismo: un mundo que permanece y se transforma mientras avanzas.',
+          shots: SHOTS_JUPS_START, shotsT: 'El punto de partida' },
+        { t: 'Una portada continua, no secciones apiladas',
+          problem: 'Los intentos anteriores pulían bloques sueltos, y el resultado se quedaba en una web de secciones apiladas.',
+          what: 'Una sola escena en ocho capítulos: una maqueta de papel del barrio por la que se sube hasta la cima de Montjuïc. Cada capítulo es una parada: quiénes son, los proyectos, la solidaridad con Togo, la actualidad y la participación.',
+          detail: 'Las escenas y los siete vídeos de paso entre ellas avanzan con el scroll suavizado de Lenis. En móvil, cada escena tiene su propio encuadre vertical y el texto va sobre una hoja. Con «reducir movimiento», todo queda en imágenes fijas con el mismo contenido.',
+          review: 'En la maqueta solo hay barrio. Las personas aparecen únicamente en fotografías reales de la entidad.',
+          shots: SHOTS_JUPS_HOME, shotsT: 'La portada' },
+        { t: 'Seis destinos claros',
+          problem: 'El contenido estaba repartido y no había un camino evidente para colaborar.',
+          what: 'Seis destinos: Inici, Qui som, Projectes, Actualitat, Transparència y Participa. Los interiores heredan el sistema (cabeceras con imagen, ilustraciones de papel e interludios entre capítulos) pero priorizan la lectura. Fichas iguales para los ocho proyectos, con textos reescritos a partir de las actividades reales.',
+          shots: SHOTS_JUPS_PAGES },
+        { t: 'Todo el blog, en tres idiomas',
+          problem: 'Años de noticias atrapadas en el blog y una web solo en catalán.',
+          what: 'Migré las 208 noticias del blog, de 2021 a 2026, conservando los enlaces antiguos. La web está en catalán, castellano e inglés, con selector de idioma y rutas por idioma.',
+          shots: SHOTS_JUPS_MOBILE, shotsT: 'En el móvil' },
+        { t: 'Entregarlo bien',
+          items: [
+            'Accesibilidad con WCAG 2.2 AA como referencia: foco visible, contraste medido en cada color de texto y botones de 44 px.',
+            'Transparencia con precisión: los informes económicos aparecen como pendientes de ratificación, no como cuentas aprobadas.',
+            'Formularios servidos desde un Cloudflare Worker y validación del contenido en cada build.',
+            'Un vídeo «De blog a web» y una presentación para enseñar el proceso a la entidad.',
+          ] },
+      ],
+      en: [
+        { t: 'The brand already had the answer',
+          problem: 'No brand system: no palette, no typography, no visual language of its own.',
+          what: 'Starting from the logo. Its silhouette is the outline of Montjuïc, so that contour becomes a yellow thread running through the whole home page. A five-colour palette (paper, stone, night, yellow and blue), Bricolage Grotesque for headings, Instrument Sans for body text and nine emblems, one per project.',
+          why: 'I studied the three references to understand how they build a story, not to copy how they look. All three share the same thing: a world that stays and changes as you move forward.',
+          shots: SHOTS_JUPS_START, shotsT: 'The starting point' },
+        { t: 'A continuous home page, not stacked sections',
+          problem: 'Earlier attempts polished separate blocks, and the result stayed a website of stacked sections.',
+          what: 'A single scene in eight chapters: a paper model of the neighbourhood that you climb up to the top of Montjuïc. Each chapter is a stop: who they are, the projects, the solidarity work in Togo, the news and how to take part.',
+          detail: 'The scenes and the seven transition videos between them move with Lenis smooth scrolling. On mobile, each scene has its own vertical framing and the text sits on a sheet of paper. With «reduce motion», everything becomes still images with the same content.',
+          review: 'The model only shows the neighbourhood. People appear only in real photographs of the association.',
+          shots: SHOTS_JUPS_HOME, shotsT: 'The home page' },
+        { t: 'Six clear destinations',
+          problem: 'The content was scattered and there was no obvious path to get involved.',
+          what: 'Six destinations: Inici, Qui som, Projectes, Actualitat, Transparència and Participa. The inner pages inherit the system (headers with images, paper illustrations and interludes between chapters) but put reading first. Matching cards for the eight projects, with copy rewritten from their real activities.',
+          shots: SHOTS_JUPS_PAGES },
+        { t: 'The whole blog, in three languages',
+          problem: 'Years of news trapped in the blog and a website only in Catalan.',
+          what: 'I migrated the 208 blog posts, from 2021 to 2026, keeping the old links working. The site is in Catalan, Spanish and English, with a language switcher and routes per language.',
+          shots: SHOTS_JUPS_MOBILE, shotsT: 'On mobile' },
+        { t: 'Delivering it properly',
+          items: [
+            'Accessibility with WCAG 2.2 AA as the reference: visible focus, contrast measured for every text colour and 44 px buttons.',
+            'Transparency done precisely: the financial reports appear as pending ratification, not as approved accounts.',
+            'Forms served from a Cloudflare Worker and content validation on every build.',
+            'A «From blog to website» video and a presentation to walk the association through the process.',
+          ] },
+      ],
+    },
+    outcome: {
+      es: [
+        'Portada en ocho capítulos, un recorrido continuo del barrio a la cima de Montjuïc (antes, secciones de plantilla).',
+        'Seis destinos claros y ocho proyectos con ficha propia.',
+        '208 noticias del blog migradas, con los enlaces antiguos conservados.',
+        'Web en tres idiomas: catalán, castellano e inglés (antes, solo catalán).',
+        'Accesibilidad con WCAG 2.2 AA como referencia y transparencia sin presentar como aprobado lo que no lo está.',
+      ],
+      en: [
+        'A home page in eight chapters, a continuous journey from the neighbourhood to the top of Montjuïc (before: template sections).',
+        'Six clear destinations and eight projects, each with its own card.',
+        '208 blog posts migrated, with the old links preserved.',
+        'The site in three languages: Catalan, Spanish and English (before: Catalan only).',
+        'Accessibility with WCAG 2.2 AA as the reference, and transparency that does not present as approved what is not.',
+      ],
+    },
+    learned: {
+      es: [
+        'Un buen resultado empieza por las referencias y el método del cliente, no por las mías. Cuando cambié a sus tres webs y a su forma de trabajar, el diseño se desbloqueó.',
+        'Una portada narrativa hay que diseñarla entera antes de programarla. Pulir sección a sección nunca llega a ser un relato.',
+      ],
+      en: [
+        'A good result starts from the client’s references and method, not mine. When I switched to their three websites and their way of working, the design finally moved forward.',
+        'A narrative home page has to be designed as a whole before it is built. Polishing it section by section never adds up to a story.',
       ],
     },
   },
