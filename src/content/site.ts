@@ -31,9 +31,9 @@ export const UI: Pair<Record<string, string>> = {
     leadStrong: 'Desarrollador full-stack junior · Rails y React.',
     lead: 'Construyo aplicaciones web completas, del backend a la interfaz, y cuido especialmente lo que no puede fallar.',
     whatIDo: '// lo que hago',
-    proof1: 'Código en producción desde 2025', proof2: '5 casos, 2 con código y demo públicos', proof3: 'Español y catalán nativos · inglés B2',
+    proof1: 'Código en producción desde 2025', proof2: '6 casos, 2 con código y demo públicos', proof3: 'Español y catalán nativos · inglés B2',
     casesKicker: '01 · proyectos', casesTitle: 'Casos',
-    casesIntro: 'Cinco proyectos con el problema, lo que decidí y por qué. Cada uno tiene su página con el detalle.',
+    casesIntro: 'Seis proyectos con el problema, lo que decidí y por qué. Cada uno tiene su página con el detalle.',
     problem: 'problema', decision: 'decisión', result: 'resultado',
     readCase: 'Leer el caso', code: 'Código', demo: 'Demo',
     stackKicker: '02 · stack', stackTitle: 'Stack',
@@ -69,9 +69,9 @@ export const UI: Pair<Record<string, string>> = {
     leadStrong: 'Junior full-stack developer · Rails and React.',
     lead: 'I build complete web applications, from the backend to the interface, and I take special care with the parts that cannot fail.',
     whatIDo: '// what I do',
-    proof1: 'Code in production since 2025', proof2: '5 case studies, 2 with public code and demo', proof3: 'Native Spanish and Catalan · English B2',
+    proof1: 'Code in production since 2025', proof2: '6 case studies, 2 with public code and demo', proof3: 'Native Spanish and Catalan · English B2',
     casesKicker: '01 · projects', casesTitle: 'Case studies',
-    casesIntro: 'Five projects: the problem, what I decided and why. Each one has its own page with the details.',
+    casesIntro: 'Six projects: the problem, what I decided and why. Each one has its own page with the details.',
     problem: 'problem', decision: 'decision', result: 'result',
     readCase: 'Read the case', code: 'Code', demo: 'Demo',
     stackKicker: '02 · stack', stackTitle: 'Stack',
@@ -242,7 +242,8 @@ export type Case = {
   decision: Pair<string>;
   result: Pair<string>;
   tags: string[];
-  visual: { type: 'diagram' } | { type: 'shot'; src: string; alt: Pair<string>; extra?: { src: string; alt: Pair<string> }[]; video?: { src: string; poster: string; w: number; h: number; caption: Pair<string> } };
+  // `pending`: aún no hay capturas reales; se muestra un hueco marcado, nunca una imagen inventada.
+  visual: { type: 'diagram' } | { type: 'pending'; label: Pair<string> } | { type: 'shot'; src: string; alt: Pair<string>; extra?: { src: string; alt: Pair<string> }[]; video?: { src: string; poster: string; w: number; h: number; caption: Pair<string> } };
   meta: { role: Pair<string>; year: string; code?: string; demo?: string };
   context: Pair<string[]>;
   decisions: Pair<Decision[]>;
@@ -301,7 +302,63 @@ const SHOTS_JUPS_MOBILE: Shot[] = [
   { src: J + 'participa-movil.webp', w: 390, h: 844, phone: true, alt: { es: 'Participa en móvil', en: 'Participa on mobile' } },
 ];
 
-export const CASES: Case[] = [
+const CASES_RAW: Case[] = [
+  {
+    id: 'darsi',
+    slug: { es: 'darsi', en: 'darsi' },
+    kicker: { es: 'caso 01 · Producto propio · Darsi', en: 'case 01 · My own product · Darsi' },
+    title: { es: 'Una app completa, de la idea a la tienda.', en: 'A complete app, from idea to store.' },
+    summary: {
+      es: 'Darsi es una app de trivia islámica en español e inglés que he construido de principio a fin: app móvil, cuentas, contenido y web. Está en proceso de publicación en App Store.',
+      en: 'Darsi is an Islamic trivia app in Spanish and English that I built end to end: mobile app, accounts, content and website. It is in the process of being published on the App Store.',
+    },
+    problem: {
+      es: 'Un producto propio, sin equipo: había que resolver app, cuentas, contenido y web a la vez.',
+      en: 'My own product with no team: the app, accounts, content and website all had to be solved at once.',
+    },
+    decision: {
+      es: 'App con Expo (React Native), cuentas y perfiles en Supabase, y una web con lista de espera en Cloudflare.',
+      en: 'An Expo (React Native) app, accounts and profiles in Supabase, and a website with a waitlist on Cloudflare.',
+    },
+    result: {
+      es: 'Más de 180 preguntas, ruta personalizada, dos idiomas y la app en proceso de publicación en App Store.',
+      en: 'Over 180 questions, a personalised path, two languages and the app in the process of being published on the App Store.',
+    },
+    tags: ['Expo', 'React Native', 'TypeScript', 'Supabase', 'Cloudflare'],
+    visual: { type: 'pending', label: { es: 'Capturas de Darsi pendientes', en: 'Darsi screenshots pending' } },
+    meta: {
+      role: { es: 'Todo el producto: diseño, app, backend y web', en: 'The whole product: design, app, backend and website' },
+      year: '2026',
+    },
+    context: {
+      es: [
+        'Darsi es una app de trivia islámica en español e inglés. Es mi proyecto más completo: un producto propio que he construido de principio a fin.',
+        'Estado: en proceso de publicación en App Store. Todavía no está publicada ni está en Google Play, así que aquí no hay cifras de descargas ni de usuarios.',
+      ],
+      en: [
+        'Darsi is an Islamic trivia app in Spanish and English. It is my most complete project: my own product, built end to end.',
+        'Status: in the process of being published on the App Store. It is not published yet and it is not on Google Play, so there are no download or user figures here.',
+      ],
+    },
+    decisions: {
+      es: [
+        { t: 'Una app móvil con Expo', what: 'App en React Native con Expo, en español e inglés, con una ruta personalizada para cada jugador.' },
+        { t: 'Cuentas y perfiles en Supabase', what: 'Supabase guarda las cuentas y los perfiles de los jugadores.' },
+        { t: 'Una web con lista de espera', what: 'Web en Cloudflare con lista de espera para avisar del lanzamiento.' },
+        { t: 'Contenido', what: 'Más de 180 preguntas en el banco de contenido.' },
+      ],
+      en: [
+        { t: 'A mobile app with Expo', what: 'A React Native app built with Expo, in Spanish and English, with a personalised path for each player.' },
+        { t: 'Accounts and profiles in Supabase', what: 'Supabase stores the players’ accounts and profiles.' },
+        { t: 'A website with a waitlist', what: 'A website on Cloudflare with a waitlist to announce the launch.' },
+        { t: 'Content', what: 'Over 180 questions in the content bank.' },
+      ],
+    },
+    outcome: {
+      es: ['App en español e inglés con más de 180 preguntas y ruta personalizada.', 'Cuentas y perfiles funcionando con Supabase.', 'Web con lista de espera en Cloudflare.', 'En proceso de publicación en App Store.'],
+      en: ['An app in Spanish and English with over 180 questions and a personalised path.', 'Accounts and profiles working with Supabase.', 'A website with a waitlist on Cloudflare.', 'In the process of being published on the App Store.'],
+    },
+  },
   {
     id: 'saas',
     slug: { es: 'facturacion-saas-recarga', en: 'ev-charging-saas-invoicing' },
@@ -800,3 +857,11 @@ export const CASES: Case[] = [
     },
   },
 ];
+
+// Orden de la portada y del paginador. El número del eyebrow sale de esta posición.
+const ORDER = ['darsi', 'lacomu', 'saas', 'jups', 'zellige', 'cineflow'];
+export const CASES: Case[] = ORDER.map((id, i) => {
+  const c = CASES_RAW.find((x) => x.id === id)!;
+  const n = String(i + 1).padStart(2, '0');
+  return { ...c, kicker: { es: c.kicker.es.replace(/^caso \d\d/, `caso ${n}`), en: c.kicker.en.replace(/^case \d\d/, `case ${n}`) } };
+});

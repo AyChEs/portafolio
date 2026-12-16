@@ -30,7 +30,9 @@ const sections = [
 </div></div>
 
 <div class="wrap">
-  {c.visual.type === 'diagram'
+  {c.visual.type === 'pending'
+    ? <div class="hero-shot pending"><p class="k">// {c.visual.label[lang]}</p></div>
+    : c.visual.type === 'diagram'
     ? <div class="hero-shot diag" style={`view-transition-name:case-box-${c.id}`}><InvoiceDiagram lang={lang} /></div>
     : <div class="hero-shot" style={`view-transition-name:case-box-${c.id}`}><div class="frame" style={`view-transition-name:case-vis-${c.id}`}><div class="bar"><i></i><i></i><i></i></div><img src={c.visual.src} alt={c.visual.alt[lang]} width="1440" height="900" decoding="async" /></div></div>}
   {c.visual.type === 'shot' && c.visual.video && (

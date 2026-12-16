@@ -7,6 +7,8 @@ const f = FREELANCE[lang];
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 <section id="proyecto"><div class="wrap">
+  <details class="free-fold">
+  <summary><span class="k">{t.freeKicker}</span><span class="free-sum">{lang === 'es' ? '¿Tienes un proyecto concreto? Acepto algunos encargos freelance.' : 'Got a specific project? I take on a few freelance jobs.'}</span></summary>
   <div class="free">
     <div>
       <span class="k">{t.freeKicker}</span>
@@ -40,6 +42,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       </div>
     </form>
   </div>
+  </details>
 </div></section>
 {siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script>

@@ -15,7 +15,6 @@ const base = home ? '' : ROUTES[lang].home;
       <a class="l" href={`${base}#stack`}>{t.navStack}</a>
       <a class="l" href={`${base}#como`}>{t.navHow}</a>
       <a class="l" href={`${base}#sobre`}>{t.navAbout}</a>
-      <a class="l" href={`${base}#proyecto`}>{t.navProject}</a>
       <a class="l" href={PERSON.cv[lang]} download>{t.cv} ↓</a>
       <a class="lang" href={alt} hreflang={lang === 'es' ? 'en' : 'es'} lang={lang === 'es' ? 'en' : 'es'} data-lang-switch={lang === 'es' ? 'en' : 'es'}>
         <b>{lang.toUpperCase()}</b> / {lang === 'es' ? 'EN' : 'ES'}<span class="sr-only"> · {t.langSwitch}</span>

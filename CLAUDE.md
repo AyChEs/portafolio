@@ -9,7 +9,7 @@ Portafolio personal para que me contraten como desarrollador full-stack y para a
 
 ## Decisiones fijas
 
-- **Darsi no aparece en el portafolio**, ni con nombre ni como caso anónimo (decisión del 2026-10-15). Tampoco se usan sus elementos de marca: estrella de ocho puntas, geometría zellige, verde azulado `#0F5E5A`, arena y ámbar, ni la tipografía Cairo.
+- **Darsi aparece como caso 01** (decisión de Ayman del 2026-12-16, sustituye a la del 2026-10-15): producto propio de principio a fin, «en proceso de publicación en App Store», sin inventar descargas, usuarios ni capturas. No se usan sus elementos de marca: estrella de ocho puntas, geometría zellige, verde azulado `#0F5E5A`, arena y ámbar, ni la tipografía Cairo.
 - **Rol:** desarrollador full-stack. Java es una tecnología más; no se presenta como identidad.
 - **La identidad no depende de la empresa** donde trabajo: Etecnic sale como contexto de un caso, no como centro del relato. Sus clientes no se nombran: «operadores energéticos y aeropuertos de varios países».
 - **Nombre de marca:** «Ayman». El nombre completo (Ayman Charoui Essamadi) va en el título, el CV, el aviso legal y los datos estructurados. `AyChEs` es solo el usuario de GitHub.
@@ -65,12 +65,13 @@ Portafolio personal para que me contraten como desarrollador full-stack y para a
 
   Toda animación respeta `prefers-reduced-motion`: se muestra el estado final, sin movimiento.
 - **Modo:** automático según el sistema o navegador (`prefers-color-scheme`), sin botón. Oscuro por defecto; el claro usa fondo `#F3F4F1`, superficie `#FFFFFF`, texto `#0F1626`, secundario `#4A5468`, señal `#2563EB` y etiquetas `#1D4ED8`, con el icono en su versión azul marino. Si el sistema cambia con la página abierta, la web cambia con una transición suave (2026-10-15).
+- **Idiomas de Ayman:** árabe «en aprendizaje» e inglés «B2, sin certificado». Nunca nivel profesional ni certificaciones que no tiene.
 - **Idioma:** según el navegador (español si está en español; si no, inglés), con un selector discreto ES/EN.
 
 ## Estructura de la web (2026-10-15)
 
 1. **Inicio:** nombre animado, frase, «Hablemos», «Descargar CV» y «Ver proyectos». Al lado, «Lo que hago»: backend y APIs, frontend y bases de datos. Nada de sistemas ni arquitectura: no se afirma lo que no se domina.
-2. **Casos:** filas alternas. Cada caso tiene su página con contexto, problema, decisiones y su porqué, resultado y qué aprendí. Referencia: `docs/marca/referencias/caso.html`.
+2. **Casos:** orden Darsi, LaComu, Etecnic, Joves Units, Zellige, CineFlow (`ORDER` en `site.ts`). Índice en tiras en escritorio y tarjetas con una línea de problema, rol, stack y enlaces; el problema/decisión/resultado va en la página del caso. Filas alternas. Cada caso tiene su página con contexto, problema, decisiones y su porqué, resultado y qué aprendí. Referencia: `docs/marca/referencias/caso.html`.
 3. **Stack:** un teclado mecánico en 3D real (Three.js, WebGL): caja azul marino con grosor, teclas esculpidas que se estrechan hacia arriba, luz, sombras y un contraluz azul. Lenguajes, frameworks, datos y herramientas juntos.
    - Se inclina un poco siguiendo el ratón y la tecla bajo el puntero se hunde y muestra su nombre.
    - Three.js se carga solo cuando el teclado entra en pantalla, y el bucle de dibujo se para fuera de ella.
@@ -86,9 +87,7 @@ Portafolio personal para que me contraten como desarrollador full-stack y para a
 5. **Sobre mí:**
    - bio corta, CV, dónde estoy, trayectoria e idiomas;
    - Sin sección «Ahora mismo» (retirada el 2026-10-25: alargaba la página y había que mantenerla al día).
-6. **¿Tienes un proyecto?:**
-   - qué acepto y qué no;
-   - formulario con qué necesitas, plazo y correo, sin presupuesto.
+6. **¿Tienes un proyecto?:** nota secundaria plegable al final (2026-12-16), fuera de la barra; dentro, qué acepto y qué no y el formulario sin presupuesto. El objetivo principal es un puesto.
 7. **Contacto:** Gmail personal con botón de copiar, LinkedIn, GitHub y CV.
 
 El CV está siempre a mano: en la barra, en el Inicio, en Sobre mí y en el pie.
