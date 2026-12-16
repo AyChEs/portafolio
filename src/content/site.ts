@@ -27,11 +27,11 @@ export const UI: Pair<Record<string, string>> = {
       'Ayman Charoui, desarrollador full-stack en Tarragona. Construyo aplicaciones web completas, del backend a la interfaz. Rails, Java y Spring, Laravel y React.',
     navProjects: 'Proyectos', navStack: 'Stack', navHow: 'Cómo trabajo', navAbout: 'Sobre mí', navProject: '¿Tienes un proyecto?',
     cv: 'CV', downloadCV: 'Descargar CV', talk: 'Hablemos', seeProjects: 'Ver proyectos',
-    available: 'Disponible · remoto o en Tarragona y Barcelona',
-    leadStrong: 'Desarrollador full-stack.',
+    available: 'Disponible · remoto en España o híbrido en Tarragona y Barcelona',
+    leadStrong: 'Desarrollador full-stack junior · Rails y React.',
     lead: 'Construyo aplicaciones web completas, del backend a la interfaz, y cuido especialmente lo que no puede fallar.',
     whatIDo: '// lo que hago',
-    proof1: 'Código en producción desde 2025', proof2: '5 casos, 2 con código y demo públicos', proof3: 'Trabajo en ES · CA · AR · EN',
+    proof1: 'Código en producción desde 2025', proof2: '5 casos, 2 con código y demo públicos', proof3: 'Español y catalán nativos · inglés B2',
     casesKicker: '01 · proyectos', casesTitle: 'Casos',
     casesIntro: 'Cinco proyectos con el problema, lo que decidí y por qué. Cada uno tiene su página con el detalle.',
     problem: 'problema', decision: 'decisión', result: 'resultado',
@@ -65,11 +65,11 @@ export const UI: Pair<Record<string, string>> = {
       'Ayman Charoui, full-stack developer based in Tarragona, Spain. I build complete web applications, from the backend to the interface. Rails, Java and Spring, Laravel and React.',
     navProjects: 'Projects', navStack: 'Stack', navHow: 'How I work', navAbout: 'About', navProject: 'Got a project?',
     cv: 'CV', downloadCV: 'Download CV', talk: "Let's talk", seeProjects: 'See projects',
-    available: 'Available · remote, or in Tarragona and Barcelona',
-    leadStrong: 'Full-stack developer.',
+    available: 'Available · remote in Spain, or hybrid in Tarragona and Barcelona',
+    leadStrong: 'Junior full-stack developer · Rails and React.',
     lead: 'I build complete web applications, from the backend to the interface, and I take special care with the parts that cannot fail.',
     whatIDo: '// what I do',
-    proof1: 'Code in production since 2025', proof2: '5 case studies, 2 with public code and demo', proof3: 'I work in ES · CA · AR · EN',
+    proof1: 'Code in production since 2025', proof2: '5 case studies, 2 with public code and demo', proof3: 'Native Spanish and Catalan · English B2',
     casesKicker: '01 · projects', casesTitle: 'Case studies',
     casesIntro: 'Five projects: the problem, what I decided and why. Each one has its own page with the details.',
     problem: 'problem', decision: 'decision', result: 'result',
@@ -165,8 +165,8 @@ export const LOGROS: Pair<{ when: string; t: string; s: string; href?: string; l
 };
 
 export const LANGS: Pair<[string, string][]> = {
-  es: [['ES', 'nativo'], ['CA', 'nativo'], ['AR', 'profesional'], ['EN', 'B2']],
-  en: [['ES', 'native'], ['CA', 'native'], ['AR', 'professional'], ['EN', 'B2']],
+  es: [['ES', 'nativo'], ['CA', 'nativo'], ['AR', 'en aprendizaje'], ['EN', 'B2, sin certificado']],
+  en: [['ES', 'native'], ['CA', 'native'], ['AR', 'learning'], ['EN', 'B2, not certified']],
 };
 
 export const FREELANCE: Pair<{ yes: string[]; no: string[]; kinds: string[]; when: string[] }> = {
