@@ -1,13 +1,16 @@
 ---
+import ContactForm from './ContactForm.astro';
 import { PERSON, ROUTES, type Lang } from '../content/site';
 const { lang, compact = false } = Astro.props as { lang: Lang; compact?: boolean };
 const es = lang === 'es';
 ---
 <footer id="contacto" class:list={['closing', { compact }]} aria-labelledby="contact-title">
   <div class="wrap">
-    {!compact && <p class="chapter">05 <span>{es ? 'Contacto' : 'Contact'}</span></p>}
+    {!compact && <p class="chapter">04 <span>{es ? 'Contacto' : 'Contact'}</span></p>}
     <h2 id="contact-title" data-reveal={!compact ? '' : undefined}>{es ? 'Hablemos' : 'Let’s talk'}<span>.</span></h2>
-    {!compact && <p class="closing-intro">{es ? 'Busco un puesto full-stack junior con Rails, Java/Spring o React/TypeScript. Remoto en España o híbrido en Tarragona o Barcelona.' : 'I’m looking for a junior full-stack role with Rails, Java/Spring or React/TypeScript. Remote in Spain or hybrid in Tarragona or Barcelona.'}</p>}
+    <div class="contact-panel">
+    {!compact && <ContactForm lang={lang} />}
+    </div>
     <div class="closing-links">
       <a class="pill primary" href={`mailto:${PERSON.email}`}>{PERSON.email} <span aria-hidden="true">↗</span></a>
       <a class="pill" href={PERSON.github}>GitHub <span aria-hidden="true">↗</span></a>
@@ -36,4 +39,22 @@ const es = lang === 'es';
   .languages { font: 400 .8rem/1.65 var(--mono); margin: 1.6rem 0 0; color: #ddd; }
   .footer-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding-top: .5rem; margin-top: clamp(2.5rem, 7vw, 6rem); border-top: 1px solid #8e8e94; font: 400 .77rem/1.4 var(--mono); }
   .footer-end a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
+  .closing:not(.compact) { background:var(--paper); color:var(--ink); min-height:100svh; display:grid; align-items:center; padding-top:clamp(5rem,10vw,11rem); }
+  .closing:not(.compact) .wrap { width:min(92%,1240px); }
+  .closing:not(.compact) .chapter { display:none; }
+  .closing:not(.compact) h2 { font-size:min(15vw,13.5rem); letter-spacing:-.055em; text-align:center; }
+  .closing:not(.compact) h2 span { color:var(--pine); }
+  .closing:not(.compact) .contact-panel {
+    max-width:760px; position:relative; margin:clamp(-5rem,-4.6vw,-.5rem) auto 0; padding:clamp(1.25rem,3vw,2rem);
+    background:#f7f6f3b8; border:1px solid white; border-radius:24px; backdrop-filter:blur(16px);
+    box-shadow:0 20px 46px -20px #11111b44;
+  }
+  .closing:not(.compact) .closing-links { justify-content:center; margin-top:2rem; }
+  .closing:not(.compact) .languages { color:var(--mut); text-align:center; }
+  .closing:not(.compact) .primary { color:white; background:var(--ink); }
+  .closing:not(.compact) .primary:hover { background:var(--pine); }
+  @media(max-width:540px) {
+    .closing:not(.compact) .contact-panel { margin-top:1rem; padding:1rem; }
+    .closing-links .pill { font-size:.86rem; padding-inline:.65rem; max-width:100%; overflow-wrap:anywhere; }
+  }
 </style>

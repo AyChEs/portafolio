@@ -24,7 +24,7 @@ export const UI: Pair<Record<string, string>> = {
   es: {
     title: 'Ayman Charoui · Desarrollador full-stack junior',
     description:
-      'Desarrollador full-stack junior en Tarragona. Rails y React en producción en Etecnic. Creador de Darsi, app móvil con Expo y Supabase.',
+      'Desarrollador full-stack junior en Tarragona. Rails y React en producción en Etecnic. Estoy preparando la publicación de Darsi, una app de trivia en dos idiomas.',
     navProjects: 'Proyectos', navStack: 'Stack', navHow: 'Cómo trabajo', navAbout: 'Sobre mí', navProject: '¿Tienes un proyecto?',
     cv: 'CV', downloadCV: 'Descargar CV', talk: 'Hablemos', seeProjects: 'Ver proyectos',
     available: 'Disponible · remoto en España o híbrido en Tarragona y Barcelona',
@@ -62,7 +62,7 @@ export const UI: Pair<Record<string, string>> = {
   en: {
     title: 'Ayman Charoui · Junior full-stack developer',
     description:
-      'Junior full-stack developer in Tarragona, Spain. Rails and React in production at Etecnic. Builder of Darsi, a mobile app with Expo and Supabase.',
+      'Junior full-stack developer in Tarragona, Spain. Rails and React in production at Etecnic. I’m preparing Darsi, a bilingual mobile quiz, for the App Store.',
     navProjects: 'Projects', navStack: 'Stack', navHow: 'How I work', navAbout: 'About', navProject: 'Got a project?',
     cv: 'CV', downloadCV: 'Download CV', talk: "Let's talk", seeProjects: 'See projects',
     available: 'Available · remote in Spain, or hybrid in Tarragona and Barcelona',
@@ -309,12 +309,12 @@ const CASES_RAW: Case[] = [
     kicker: { es: 'caso 01 · Producto propio · Darsi', en: 'case 01 · My own product · Darsi' },
     title: { es: 'Darsi: trivia islámica en dos idiomas.', en: 'Darsi: Islamic trivia in two languages.' },
     summary: {
-      es: 'Darsi es una app de trivia islámica en español e inglés que he construido de principio a fin: app móvil, cuentas, contenido y web. Está en proceso de publicación en App Store.',
-      en: 'Darsi is an Islamic trivia app in Spanish and English that I built end to end: mobile app, accounts, content and website. It is in the process of being published on the App Store.',
+      es: 'Al terminar cada pregunta puedes consultar la fuente sin salir de la partida. Estoy preparando la publicación de Darsi en la App Store.',
+      en: 'You can check the source after each question without leaving the round. I’m preparing Darsi for the App Store.',
     },
     problem: {
-      es: 'Un producto propio, sin equipo: había que resolver app, cuentas, contenido y web a la vez.',
-      en: 'My own product with no team: the app, accounts, content and website all had to be solved at once.',
+      es: '¿Cómo consultar la fuente de una respuesta sin interrumpir la partida?',
+      en: 'How can players check a source without interrupting the round?',
     },
     decision: {
       es: 'App con Expo (React Native), cuentas y perfiles en Supabase, y una web con lista de espera en Cloudflare.',
@@ -327,16 +327,16 @@ const CASES_RAW: Case[] = [
     tags: ['Expo', 'React Native', 'TypeScript', 'Supabase', 'Cloudflare'],
     visual: { type: 'pending', label: { es: 'Capturas de Darsi pendientes', en: 'Darsi screenshots pending' } },
     meta: {
-      role: { es: 'Todo el producto: diseño, app, backend y web', en: 'The whole product: design, app, backend and website' },
+      role: { es: 'Diseño y desarrollo en solitario', en: 'Solo designer and developer' },
       year: '2026',
     },
     context: {
       es: [
-        'Darsi es una app de trivia islámica en español e inglés. Es mi proyecto más completo: un producto propio que he construido de principio a fin.',
+        'En Darsi decidí qué ve el jugador al acertar o fallar. También me encargué de las cuentas, el contenido en español e inglés y la web de la lista de espera.',
         'Estado: en proceso de publicación en App Store. Las capturas corresponden a la app durante el desarrollo.',
       ],
       en: [
-        'Darsi is an Islamic trivia app in Spanish and English. It is my most complete project: my own product, built end to end.',
+        'I designed what players see after a right or wrong answer. I also handled accounts, the Spanish and English content and the waitlist site.',
         'Status: in the process of being published on the App Store. The screenshots are from the app during development.',
       ],
     },
@@ -377,8 +377,8 @@ const CASES_RAW: Case[] = [
       en: 'I internationalised invoicing into nine languages and moved the invoice PDFs to HTML and CSS templates that are generated and tested in CI.',
     },
     result: {
-      es: 'La factura sale en el idioma y con la marca de cada cliente. La parte de facturación la hice yo de principio a fin.',
-      en: "Each customer gets invoices in their language and with their brand. I built the invoicing work end to end.",
+      es: 'En Etecnic me encargo de que cada factura se genere con la marca y el idioma del cliente.',
+      en: "At Etecnic I work on the code that generates invoices in each customer’s language and branding.",
     },
     tags: ['Ruby on Rails', 'RSpec', 'MySQL Aurora', 'MongoDB', 'GitLab CI', 'Sentry'],
     visual: { type: 'diagram' },
@@ -390,7 +390,7 @@ const CASES_RAW: Case[] = [
       ],
       en: [
         'This is my current job at Etecnic, where I joined as an intern and stayed on a permanent contract. The product is a multi-tenant SaaS that energy operators and airports use to manage EV charging.',
-        'I take features end to end: REST endpoints with role-based permissions and RSpec tests, per-domain branding and, above all, invoicing. I do not publish company code or material: this page only covers my part.',
+        'I work on REST endpoints with role-based permissions and RSpec tests, per-domain branding and, above all, invoicing. I do not publish company code or material: this page only covers my part.',
       ],
     },
     decisions: {
@@ -622,7 +622,7 @@ const CASES_RAW: Case[] = [
       alt: { es: 'Portada de LaComu con la cabecera flotante y el hero verde con el mapa del barrio', en: 'LaComu home page with the floating header and the green hero with the neighbourhood map' },
     },
     meta: {
-      role: { es: 'Diseño y desarrollo front-end de la mejora, de la auditoría a la entrega', en: 'Front-end design and development of the improvement, from audit to delivery' },
+      role: { es: 'Diseño y desarrollo frontend', en: 'Frontend design and development' },
       year: '2026',
     },
     context: {
@@ -756,7 +756,7 @@ const CASES_RAW: Case[] = [
       },
     },
     meta: {
-      role: { es: 'Diseño y desarrollo front-end, del estudio de marca a la entrega', en: 'Front-end design and development, from brand study to delivery' },
+      role: { es: 'Diseño y desarrollo frontend', en: 'Frontend design and development' },
       year: '2026',
     },
     context: {

@@ -20,9 +20,9 @@ const rows = KEYBOARD.map(row => row.map(key => ({
 <section id="stack" class="stack-section" aria-labelledby="stack-title">
   <div class="wrap">
     <header class="head">
-      <p class="chapter">04 <span>Stack</span></p>
-      <h2 id="stack-title" data-reveal>{es ? 'Mis herramientas' : 'Tools I work with'}</h2>
-      <p class="lede">{es ? 'Rails y React en producción. Java y Spring Boot en proyectos propios.' : 'Rails and React in production. Java and Spring Boot in personal projects.'}</p>
+      <p class="chapter">03 <span>Stack</span></p>
+      <h2 id="stack-title" data-reveal>{es ? 'Herramientas' : 'My toolkit'}</h2>
+      <p class="lede">{es ? 'A diario uso Rails y React. Para practicar Java y Spring Boot elegí un problema de reservas de hotel.' : 'I use Rails and React at work. To practise Java and Spring Boot, I chose a hotel booking problem.'}</p>
     </header>
     <div class="instrument">
       <div class="stage">
@@ -33,7 +33,7 @@ const rows = KEYBOARD.map(row => row.map(key => ({
         {keys.map((key, index) => key.label
           ? <button type="button" disabled data-note={key.note?.[lang]} style={`--delay:${(index%8 + Math.floor(index/8))*42}ms`}>
               <span class="cap"><img src={`/logos/${key.id}.${key.id === 'dbx' ? 'png' : 'svg'}`} loading="lazy" alt="" width="34" height="34" />
-              {key.label}</span>
+              <span class="lbl">{key.label}</span></span>
             </button>
           : <div aria-hidden="true" class={key.kind}><span class="cap">{key.kind === 'acc' && <Lambda />}{key.kind === 'space' && <span>_</span>}</span></div>)}
       </div>
@@ -43,7 +43,7 @@ const rows = KEYBOARD.map(row => row.map(key => ({
     <div class="rows">
       {groups.map((group, index) => (
         <div class="row">
-          <h3><span class="num">04.{index + 1}</span> {group.title}</h3>
+          <h3><span class="num">03.{index + 1}</span> {group.title}</h3>
           <ul role="list">{group.keys.map((key) => <li>{name(key)}</li>)}</ul>
         </div>
       ))}
@@ -70,9 +70,9 @@ const rows = KEYBOARD.map(row => row.map(key => ({
     }, { threshold: .35 });
     observer.observe(board);
     const stage = board.parentElement!;
-    const desktop = matchMedia('(min-width:851px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+    // El teclado 3D se usa en todos los dispositivos con WebGL; sin WebGL queda el de CSS con la misma distribución.
     const lazy = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting || !desktop.matches) return;
+      if (!entry.isIntersecting) return;
       lazy.disconnect();
       import('../scripts/keyboard').then(({ boot }) => boot(stage)).catch(() => stage.classList.remove('gl-on'));
     }, { rootMargin: '250px' });
@@ -89,8 +89,8 @@ const rows = KEYBOARD.map(row => row.map(key => ({
   .chapter { margin: 0; color: var(--blue); font: 500 .8rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
   .head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   h2 {
-    margin: 0; max-width: 11ch; color: var(--ink);
-    font: 500 clamp(3rem, 9vw, 9rem)/.88 var(--sans); letter-spacing: -.035em; text-transform: uppercase; text-wrap: balance;
+    margin: 0; max-width: 100%; color: var(--ink);
+    font: 500 clamp(2rem, 5vw, 5rem)/.98 var(--sans); letter-spacing: -.035em; text-transform: uppercase; text-wrap: balance;
   }
   .lede { margin: 0; max-width: 39ch; color: var(--soft); }
 
@@ -99,15 +99,14 @@ const rows = KEYBOARD.map(row => row.map(key => ({
     position: relative; perspective: 1300px; padding: 2rem 1rem; border-radius: 24px;
   }
   canvas, .kb-tip { display: none; }
-  @media (min-width:851px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-    .stage { padding: 0; aspect-ratio: 1.7; display: grid; align-items: center; }
-    .stage.gl-on:not(:focus-within) canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-    .stage.gl-on:not(:focus-within) .board { opacity: 0; pointer-events: none; }
-    .stage.gl-on:not(:focus-within) .kb-tip.on {
-      display: grid; position: absolute; z-index: 1; pointer-events: none; color: white;
-      transform: translate(-50%,calc(-100% - 14px)); padding: .4rem .8rem;
-      background: #04060f; border: 1px solid #354264; border-radius: 10px; white-space: nowrap;
-    }
+  .stage { padding: 0; aspect-ratio: 1.7; display: grid; align-items: center; }
+  .stage.gl-on:not(:focus-within) canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stage.gl-on:not(:focus-within) .board { opacity: 0; pointer-events: none; }
+  .stage.gl-on:not(:focus-within) .kb-tip.on {
+    display: grid; position: absolute; z-index: 1; pointer-events: none; color: white;
+    transform: translate(-50%,calc(-100% - 14px)); padding: .4rem .8rem;
+    background: #04060f; border: 1px solid #354264; border-radius: 10px; white-space: nowrap;
+    font: 500 .85rem/1.35 var(--sans);
   }
   .board {
     --depth: 14px;
@@ -159,12 +158,15 @@ const rows = KEYBOARD.map(row => row.map(key => ({
     }
   }
   @media (max-width: 850px) {
-    .stage { padding: 1rem 0 2rem; }
-    .board { --depth: 9px; grid-template-columns: repeat(4,minmax(0,1fr)); transform: none; border-radius: 16px; padding: 7px; border-width: 4px; }
-    .space { grid-column: span 2; }
-    .board > * { overflow-wrap: anywhere; height: 74px; }
-    .cap { padding: 2px 4px; }
-    .cap::before { inset: 2px 3px 3px; }
+    /* Misma distribución de 8 columnas que en escritorio; el nombre se lee en la nota de debajo. */
+    .instrument { margin-inline: calc(50% - 50vw + 6px); }
+    .board { --depth: 6px; gap: 3px; transform: scale(.94) rotateX(24deg); border-radius: 14px; padding: 6px; border-width: 4px; }
+    .board > * { height: 10.4vw; border-radius: 7px; }
+    .cap { padding: 2px; gap: 0; }
+    .cap::before { inset: 1px 2px 2px; border-radius: 5px; }
+    .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    img { width: 58%; height: 58%; }
+    output { margin-top: 1.25rem; }
   }
 
   .rows { border-bottom: 1px solid var(--hair); }
@@ -176,7 +178,8 @@ const rows = KEYBOARD.map(row => row.map(key => ({
     list-style: none; display: flex; align-items: center; gap: .6em; overflow-wrap: anywhere;
     font: 500 clamp(1.6rem, 3.6vw, 3.1rem)/1.05 var(--sans); letter-spacing: -.02em; text-transform: uppercase;
   }
-  li + li::before { content: ""; flex: none; width: .3em; height: .3em; background: var(--blue); border-radius: 50%; }
+  /* El punto va detrás de cada elemento: al saltar de línea nunca queda al principio. */
+  li:not(:last-child)::after { content: ""; flex: none; width: .3em; height: .3em; background: var(--blue); border-radius: 50%; }
 
   @media (max-width: 760px) {
     .row { grid-template-columns: minmax(0, 1fr); gap: .6rem; }

@@ -1,0 +1,98 @@
+---
+import { PERSON, ROUTES, type Lang } from '../content/site';
+const { lang } = Astro.props as { lang: Lang };
+const es = lang === 'es';
+const key = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+<form method="post" action="/api/contact" data-address={PERSON.email} data-key={key} lang={lang}>
+  <h3>{es ? 'Cuéntame tu proyecto o el puesto' : 'Tell me about your project or the role'}</h3>
+  <p>{es ? 'Acepto proyectos freelance y busco un puesto junior en remoto desde España o híbrido en Tarragona o Barcelona.' : 'I take on freelance projects and I’m looking for a junior role, remote from Spain or hybrid in Tarragona or Barcelona.'}</p>
+  <label>{es ? 'Nombre' : 'Name'} *<input name="name" autocomplete="name" required maxlength="80" /></label>
+  <label>{es ? 'Correo' : 'Email'} *<input name="email" type="email" autocomplete="email" required maxlength="120" /></label>
+  <label>{es ? 'Empresa' : 'Company'}<input name="company" autocomplete="organization" maxlength="80" /></label>
+  <label>{es ? 'Proyecto o puesto' : 'Project or role'}<input name="kind" maxlength="60" placeholder={es ? 'Landing, app web, puesto full-stack…' : 'Landing page, web app, full-stack role…'} /></label>
+  <label class="wide">{es ? 'Mensaje' : 'Message'} *<textarea required minlength="10" maxlength="2000" rows="3" name="message" placeholder={es ? '¿Qué necesitas y para cuándo? Si es un puesto, ¿cómo es el equipo?' : 'What do you need and by when? For a role, what’s the team like?'}></textarea></label>
+  <input type="hidden" name="lang" value={lang} />
+  <input hidden name="website" autocomplete="off" tabindex="-1" />
+  {key && <div class="challenge wide"></div>}
+  <button class="pill primary" disabled>{key ? (es ? 'Enviar mensaje' : 'Send message') : (es ? 'Abrir en mi correo' : 'Open in my email app')} →</button>
+  <noscript>{es ? 'Escríbeme directamente al correo que aparece debajo.' : 'Use the email link below to contact me directly.'}</noscript>
+  <p role="status" class="feedback"></p>
+  <small>{es ? 'Usaré tus datos para responderte.' : 'I’ll use your details to reply.'} <a class="legal" href={ROUTES[lang].legal}>{es ? 'Privacidad' : 'Privacy'}</a></small>
+</form>
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-address]');
+  if (form) {
+    const button = form.querySelector('button')!;
+    const feedback = form.querySelector<HTMLElement>('.feedback')!;
+    const key = form.dataset.key;
+    const es = form.lang === 'es';
+    const fallback = () => {
+      button.disabled = false;
+      button.textContent = es ? 'Abrir en mi correo →' : 'Open in my email app →';
+      feedback.textContent = es ? 'El envío web no está disponible. Puedes abrir el borrador en tu correo.' : 'Web delivery is unavailable. You can open a draft in your email app.';
+      form.removeAttribute('data-key');
+    };
+    let reset: (() => void) | undefined;
+    if (key) {
+      form.addEventListener('focusin', () => {
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.onerror = fallback;
+        script.onload = () => {
+          const api = (window as Window & { turnstile?: {render:(el:Element,opts:object)=>string;reset:(id:string)=>void} }).turnstile;
+          if (!api) return fallback();
+          const id = api.render(form.querySelector('.challenge')!, {
+            sitekey:key, size:'flexible', language:form.lang,
+            callback:()=>{button.disabled=false;},
+            'expired-callback':()=>{button.disabled=true;reset?.();},
+            'error-callback':fallback,
+          });
+          reset = () => api.reset(id);
+        };
+        document.head.append(script);
+      },{once:true});
+    } else button.disabled = false;
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      if (button.disabled) return;
+      const data = new URLSearchParams();
+      new FormData(form).forEach((value,k)=>data.set(k,String(value)));
+      if (!form.dataset.key) {
+        const subject = [data.get('kind'),data.get('company')].filter(Boolean).join(' · ') || (es?'Contacto':'Contact');
+        const body = data.get('message')+'\n\n'+data.get('name')+' · '+data.get('email');
+        location.href = 'mailto:'+form.dataset.address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+        feedback.textContent = es ? 'Completa el envío en tu aplicación de correo.' : 'Finish sending in your email app.';
+        return;
+      }
+      button.disabled=true;
+      feedback.textContent=es?'Enviando…':'Sending…';
+      try {
+        const response = await fetch(form.action,{method:'POST',body:data,signal:AbortSignal.timeout(20000)});
+        if (response.status===503) return fallback();
+        if (!response.ok || !(await response.json()).ok) throw new Error();
+        form.reset();
+        feedback.textContent=es?'Mensaje enviado. Gracias por escribirme.':'Message sent. Thanks for getting in touch.';
+      } catch {
+        feedback.textContent=es?'No se ha podido confirmar el envío. Revisa los campos o escríbeme por correo.':'Delivery could not be confirmed. Check the fields or email me directly.';
+      } finally { if(form.dataset.key) reset?.(); }
+    });
+  }
+</script>
+<style>
+  form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  h3,p,.wide,button,small,noscript { grid-column:1/-1; margin:0; }
+  h3 { font:500 clamp(1.45rem,2.1vw,1.8rem)/1.08 var(--sans); letter-spacing:-.045em; }
+  p { line-height:1.35; }
+  label,small { font:400 .76rem/1.45 var(--mono); color:var(--mut); }
+  label { text-transform:uppercase; }
+  input,textarea { width:100%; min-height:44px; margin-top:.32rem; padding:.75rem; background:#ffffffbd; color:var(--ink); border:1px solid #87878d; border-radius:10px; font:400 1rem/1.35 var(--sans); }
+  input:focus,textarea:focus { outline:2px solid var(--pine); outline-offset:2px; }
+  textarea { resize:vertical; display:block; }
+  button { cursor:pointer; font-family:inherit; }
+  button:disabled { cursor:wait; }
+  .legal { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:.2em; color:var(--ink); }
+  .feedback:empty,.challenge:empty { display:none; }
+  .feedback { color:var(--pine); }
+  @media(max-width:600px) { form { grid-template-columns:minmax(0,1fr); gap:.7rem; } }
+</style>

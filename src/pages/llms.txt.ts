@@ -5,13 +5,17 @@ export function GET() {
   const cases = CASES.map((c) => `- [${c.title.en.replace(/\.$/, '')}](${PERSON.site}${ROUTES.en.cases}${c.slug.en}/): ${c.summary.en}`).join('\n');
   const text = `# ${PERSON.name} (Ayman Charoui)
 
-> Junior full-stack developer based in Tarragona, Spain. I ship Rails and React features in production and build mobile apps end to end. Open to remote roles in Spain or hybrid roles in Tarragona or Barcelona. Languages: native Spanish and Catalan; Arabic level under review; English B2, no official certificate.
+> Junior full-stack developer based in Tarragona, Spain. I work on billing software with Rails and React at Etecnic. My mobile quiz app, Darsi, is in the process of publication. Open to remote roles in Spain or hybrid roles in Tarragona or Barcelona. Languages: native Spanish and Catalan; Arabic level under review; English B2, no official certificate.
 
 Current job: full-stack developer at Etecnic since 2025, on a multi-tenant SaaS for EV charging management (Ruby on Rails). Earlier: web application development diploma and computer systems and networks diploma.
 
 ## Case studies
 
 ${cases}
+
+## Freelance services
+
+Ayman also takes on freelance projects. Starting prices, excluding VAT: landing page from 490 EUR, business website (up to 5 pages) from 950 EUR, custom web app from 2,400 EUR, mobile app first version (Expo, iOS and Android) from 2,900 EUR, maintenance and fixes at 30 EUR per hour. Each project gets a fixed written quote before work starts.
 
 ## Stack
 

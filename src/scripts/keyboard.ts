@@ -159,7 +159,7 @@ export async function boot(host: HTMLElement) {
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       const vf = THREE.MathUtils.degToRad(camera.fov), hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
-      const need = Math.max((W * (narrow() ? 1.06 : 0.98)) / 2 / Math.tan(hf / 2), (D * 1.45) / 2 / Math.tan(vf / 2));
+      const need = Math.max((W * (narrow() ? 1.0 : 0.98)) / 2 / Math.tan(hf / 2), (D * 1.45) / 2 / Math.tan(vf / 2));
       const dir = new THREE.Vector3(0, 0.82, 0.57).normalize();
       camera.position.copy(dir.multiplyScalar(need));
       camera.lookAt(0, -0.3, 0.05);
@@ -191,19 +191,34 @@ export async function boot(host: HTMLElement) {
       setTip(hover, e);
       loop();
     };
-    canvas.addEventListener('click', () => {
-      if (hover?.userData.key.label) host.querySelectorAll('.board > *')[keys.indexOf(hover)].click();
+    // En pantallas táctiles «pointerleave» llega antes que «click», así que la tecla se calcula con el propio clic.
+    const pick = e => {
+      const b = canvas.getBoundingClientRect();
+      ray.setFromCamera(new THREE.Vector2(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1), camera);
+      const hit = ray.intersectObjects(keys, true)[0];
+      return hit ? keys.find(k => k === hit.object.parent) : null;
+    };
+    canvas.addEventListener('click', e => {
+      const g = pick(e);
+      if (!g?.userData.key.label) return;
+      host.querySelectorAll('.board > *')[keys.indexOf(g)].click();
+      if (e.pointerType !== 'mouse') {
+        g.userData.press = 1; loop();
+        setTimeout(() => { g.userData.press = 0; loop(); }, 160);
+      }
     });
     canvas.addEventListener('pointermove', move);
     canvas.addEventListener('pointerdown', move);
-    canvas.addEventListener('pointerleave', () => { hover = null; tx = ty = 0; tip.classList.remove('on'); loop(); });
+    const leave = () => { hover = null; tx = ty = 0; tip.classList.remove('on'); loop(); };
+    canvas.addEventListener('pointerleave', leave);
+    canvas.addEventListener('pointercancel', leave);
 
     let visible = false, cascaded = false;
     canvas.addEventListener('webglcontextlost', () => host.classList.remove('gl-on'));
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (!visible) return;
-      if (!cascaded) {
+      if (!cascaded && !reduce) {
         cascaded = true;
         keys.forEach((g, i) => {
           if (g.userData.key.kind === 'blank') return;

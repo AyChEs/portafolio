@@ -9,6 +9,8 @@ async function startMotion() {
   if (!desktop.matches || stopMotion) return;
 
   gsap.registerPlugin(ScrollTrigger);
+  // Las secciones con escenas fijadas cambian de maquetación solo cuando el motion está activo.
+  document.documentElement.classList.add('motion');
   const lenis = new Lenis({ duration: .72 });
   const tick = (time: number) => lenis.raf(time * 1000);
   lenis.on('scroll', ScrollTrigger.update);
@@ -18,8 +20,10 @@ async function startMotion() {
     for (const element of document.querySelectorAll<HTMLElement>('[data-reveal]')) {
       if (element.getBoundingClientRect().top < innerHeight * .85) continue;
       gsap.from(element, {
-        y: 18,
-        opacity: .73,
+        y: 26,
+        skewY: 2,
+        clipPath: "inset(0 0 70% 0)",
+        clearProps: "clipPath,transform",
         duration: .55,
         ease: 'power2.out',
         scrollTrigger: { trigger: element, start: 'top 88%', once: true },
@@ -30,63 +34,71 @@ async function startMotion() {
       yPercent: 11, scale: 1.1, ease: 'none',
       scrollTrigger: { trigger: '.cover', start: 'top top', end: 'bottom top', scrub: true },
     });
-    gsap.fromTo('[data-line]', { color: '#929295', y: 18 }, {
-      color: '#ffffff', y: 0, stagger: .45, ease: 'none',
-      scrollTrigger: { trigger: '.manifesto', start: 'top 40%', end: 'bottom 95%', scrub: .3 },
+    gsap.fromTo('[data-word]', { color: '#909095' }, {
+      color: '#fff', duration: 3, stagger: 1, ease: 'none',
+      scrollTrigger: { trigger: '.manifesto', start: 'top 18%', end: 'bottom bottom', scrub: .22 },
     });
-    for (const card of document.querySelectorAll('.cx-proj')) {
-      gsap.from(card, {
-        rotate: -3, scale: .93, y: 55, ease: 'none',
-        scrollTrigger: { trigger: card, start: 'top bottom', end: 'top 32%', scrub: .35 },
+    gsap.from('.about img', {
+      scale: 1.14, ease: 'none',
+      scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'top top', scrub: true },
+    });
+    gsap.from('.about-copy > :not(h2)', {
+      y: 28, opacity: .5, stagger: .11, duration: .6, ease: 'power3.out',
+      scrollTrigger: { trigger: '.about-copy', start: 'top 78%', once: true },
+    });
+    gsap.from('.deck', {
+      y: 44, scale: .86, ease: 'power2.out',
+      scrollTrigger: { trigger: '#casos', start: 'top 80%', end: 'top 20%', scrub: .25 },
+    });
+    // Servicios: la palabra queda fija y las tarjetas suben una a una por encima (solo con 4 columnas).
+    if (matchMedia('(min-width: 1101px) and (min-height: 640px)').matches && document.querySelector('.services')) {
+      document.documentElement.classList.add('motion-services');
+      gsap.timeline({ scrollTrigger: { trigger: '.services .stage', start: 'center center', end: '+=150%', pin: true, scrub: .35 } })
+        .from('.services .word', { scale: 1.18, ease: 'none', duration: 1 }, 0)
+        .from('.services .card', { yPercent: 135, rotate: (i: number) => (i % 2 ? 4 : -4), stagger: .22, duration: .6, ease: 'power2.out' }, 0.05)
+        .to('.services .word', { color: '#c9c9ce', ease: 'none', duration: .6 }, .5);
+    }
+
+    // Proceso: la línea se llena y cada paso se enciende al llegar.
+    if (document.querySelector('.process .rail')) {
+      gsap.timeline({ scrollTrigger: { trigger: '.process', start: 'center center', end: '+=120%', pin: true, scrub: .35 } })
+        .fromTo('.process .fill', { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: 1 }, 0)
+        .fromTo('.process .dot', { left: '0%' }, { left: '100%', ease: 'none', duration: 1 }, 0)
+        .from('.process .step', { opacity: .12, y: 34, stagger: .2, duration: .2, ease: 'power2.out' }, 0);
+    }
+
+    // Tarifas: la imagen central crece hasta llenar la pantalla y las palabras se apartan.
+    if (document.querySelector('.fees .intro')) {
+      gsap.timeline({ scrollTrigger: { trigger: '.fees .intro-row', start: 'top top', end: '+=130%', pin: true, scrub: .35 } })
+        .to('.fees .media', { width: '100vw', height: '100vh', borderRadius: 0, ease: 'power1.inOut', duration: 1 }, 0)
+        .to('.fees .w.l', { xPercent: -60, opacity: 0, ease: 'none', duration: .6 }, 0)
+        .to('.fees .w.r', { xPercent: 60, opacity: 0, ease: 'none', duration: .6 }, 0)
+        .from('.fees .media img:nth-child(2)', { opacity: 0, duration: .25 }, .3)
+        .from('.fees .media img:nth-child(3)', { opacity: 0, duration: .25 }, .6)
+        .to('.fees .media', { '--dim': .85, duration: .35 }, .65);
+    }
+
+    // Contadores de experiencia: suben desde cero una sola vez.
+    for (const el of document.querySelectorAll<HTMLElement>('[data-count]')) {
+      const value = { n: 0 }, end = Number(el.dataset.count);
+      gsap.to(value, {
+        n: end, duration: 1.1, ease: 'power2.out', onUpdate: () => { el.textContent = String(Math.round(value.n)); },
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true },
       });
     }
 
-    for (const element of document.querySelectorAll<HTMLElement>('[data-count]')) {
-      const value = Number(element.textContent);
-      const counter = { value: 0 };
-      gsap.to(counter, {
-        value,
-        duration: .65,
-        ease: 'power2.out',
-        onUpdate() { element.textContent = String(Math.round(counter.value)); },
-        scrollTrigger: { trigger: element, start: 'top 87%', once: true },
-      });
-    }
-
-    const visual = document.querySelector<HTMLElement>('[data-darsi-visual]');
-    if (!visual) return;
-    const steps = Array.from(document.querySelectorAll<HTMLElement>('[data-darsi-step]'));
-    const frames = Array.from(visual.querySelectorAll<HTMLElement>('[data-darsi-frame]'));
-    visual.setAttribute('data-enhanced', '');
-    let previous = -1;
-    const updateStep = () => {
-      const readingLine = innerHeight * .57;
-      const active = steps.findLastIndex((step) => step.getBoundingClientRect().top <= readingLine);
-      const index = Math.max(0, active);
-      if (previous === index) return;
-      previous = index;
-      steps.forEach((step, position) => step.toggleAttribute('data-current-step', position === index));
-      frames.forEach((frame, position) => frame.toggleAttribute('data-active', position === index));
-    };
-    ScrollTrigger.create({
-      trigger: visual.closest('section') ?? visual,
-      start: 'top bottom',
-      end: 'bottom top',
-      onUpdate: updateStep,
-      onRefresh: updateStep,
+    gsap.from('.contact-panel', {
+      y: 55, scale: .96, ease: 'power2.out',
+      scrollTrigger: { trigger: '.closing', start: 'top 80%', end: 'bottom bottom', scrub: .25 },
     });
-    updateStep();
+
   });
 
   stopMotion = () => {
     gsap.ticker.remove(tick);
     lenis.destroy();
     context.revert();
-    document.querySelector('[data-darsi-visual]')?.removeAttribute('data-enhanced');
-    document.querySelector('[data-current-step]')?.removeAttribute('data-current-step');
-    document.querySelectorAll<HTMLElement>('[data-count]').forEach((element) => {
-      element.textContent = element.dataset.count ?? '';
-    });
+    document.documentElement.classList.remove('motion', 'motion-services');
     stopMotion = undefined;
   };
 }
