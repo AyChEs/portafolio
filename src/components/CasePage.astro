@@ -1,4 +1,5 @@
 ---
+import DarsiPhone from './DarsiPhone.astro';
 import InvoiceDiagram from './InvoiceDiagram.astro';
 import { UI, CASES, ROUTES, type Lang } from '../content/site';
 interface Props { lang: Lang; index: number }
@@ -34,7 +35,7 @@ const sections = [
 <div class="wrap">
   {darsi
     ? <figure class="darsi-case-shot">
-        <img src="/img/proyectos/darsi-inicio-870.webp" srcset="/img/proyectos/darsi-inicio-435.webp 435w, /img/proyectos/darsi-inicio-870.webp 870w" sizes="(max-width: 760px) 57vw, 270px" alt={lang === 'es' ? 'Pantalla inicial de Darsi con temas y niveles de dificultad' : 'Darsi home screen with topics and difficulty levels'} width="870" height="1743" loading="lazy" decoding="async" />
+        <DarsiPhone frame="inicio" sizes="(max-width: 760px) 57vw, 270px" alt={lang === 'es' ? 'Pantalla inicial de Darsi con temas y niveles de dificultad' : 'Darsi home screen with topics and difficulty levels'} />
       </figure>
     : c.visual.type === 'pending'
     ? <div class="hero-shot pending"><p class="k">{c.visual.label[lang]}</p></div>

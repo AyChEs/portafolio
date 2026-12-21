@@ -1,4 +1,5 @@
 ---
+import DarsiPhone from './DarsiPhone.astro';
 // Casos de la portada. Dos secciones:
 //   #casos          capítulo de Darsi (pino y marfil), con la captura fija en escritorio.
 //   #mas-proyectos  LaComu, Etecnic, Joves Units, Zellige y CineFlow, en composición editorial.
@@ -208,16 +209,7 @@ const projects = restCases.map((c) => {
         <div class="cx-stack">
           {darsi.steps.map((s, i) => (
             <figure class="cx-frame" data-darsi-frame={s.n} data-active={i === 0 ? '' : undefined} style={`order:${s.n * 2}`}>
-              <img
-                src={`/img/proyectos/darsi-${s.frame}-870.webp`}
-                srcset={`/img/proyectos/darsi-${s.frame}-435.webp 435w, /img/proyectos/darsi-${s.frame}-870.webp 870w`}
-                sizes="(max-width: 760px) 240px, 360px"
-                width="870"
-                height="1743"
-                alt={s.alt}
-                loading="lazy"
-                decoding="async"
-              />
+              <DarsiPhone frame={s.frame} alt={s.alt} sizes="(max-width: 760px) 240px, 360px" />
             </figure>
           ))}
         </div>
@@ -342,9 +334,9 @@ const projects = restCases.map((c) => {
   /* Sin JS (o con el JS aún sin activar): las cuatro capturas en cuadrícula 2×2. */
   .cx-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; justify-items: center; }
   .cx-frame { margin: 0; width: min(100%, 170px, calc((100svh - 190px) / 4)); }
-  /* La captura ya trae su marco de móvil sobre un fondo arena opaco: se recorta en una pieza redondeada. */
-  .cx-frame { background: #F6F1E7; border-radius: 12% / 6%; overflow: hidden; }
-  .cx-frame img { display: block; width: 100%; height: auto; aspect-ratio: 870 / 1743; }
+  .cx-stack:has([data-darsi-frame="2"][data-active]) { --roll: -3deg; --yaw: 16deg; }
+  .cx-stack:has([data-darsi-frame="3"][data-active]) { --roll: 2deg; --yaw: -14deg; }
+  .cx-stack:has([data-darsi-frame="4"][data-active]) { --roll: 0deg; --yaw: 0deg; }
 
   /* Con el JS activado (data-enhanced): una captura grande, las demás apiladas debajo. */
   @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
@@ -353,15 +345,13 @@ const projects = restCases.map((c) => {
     .cx-visual[data-enhanced] .cx-stack { display: grid; grid-template-columns: 1fr; justify-items: center; }
     .cx-visual[data-enhanced] .cx-frame {
       grid-area: 1 / 1;
-      width: auto;
-      height: min(calc(100svh - 150px), 680px);
+      width: min(85%, calc((100svh - 150px) * .499), 340px);
       aspect-ratio: 870 / 1743;
       opacity: 0;
       visibility: hidden;
       transform: translateY(14px);
       transition: opacity .5s cubic-bezier(.23, 1, .32, 1), transform .5s cubic-bezier(.23, 1, .32, 1), visibility 0s .5s;
     }
-    .cx-visual[data-enhanced] .cx-frame img { height: 100%; width: auto; }
     .cx-visual[data-enhanced] .cx-frame[data-active] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
   }
   /* Reduced motion: nada fijo ni con transición; la captura fluye con el texto. */
@@ -431,7 +421,7 @@ const projects = restCases.map((c) => {
     .cx-step { grid-column: 1; padding: 32px 0 20px; }
     .cx-step-n { top: 21px; font-size: 27px; }
     .cx-step:first-child .cx-step-n { top: -8px; }
-    .cx-frame { grid-column: 1; width: 100%; max-width: 240px; justify-self: start; margin: 0 0 32px; }
+    .cx-frame { grid-column: 1; width: 100%; max-width: 240px; justify-self: center; margin: 12px 0 48px; }
     .cx-step { min-height: 0; }
 
     .cx-proj { display:flex; flex-direction:column-reverse; gap:1rem; align-items:stretch; padding:.7rem; margin-bottom:3rem; }

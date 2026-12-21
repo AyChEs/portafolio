@@ -10,8 +10,8 @@ const groups = [
 ];
 const labels = new Map(KEYBOARD.flat().map(({ id, label }) => [id, label]));
 const name = (key: string) => labels.get(key) ?? key;
-// Cinta decorativa: 14 caras, una por tecnología principal, repartidas entre grupos.
-const ring = ['rails', 'react', 'postgresql', 'git', 'spring', 'TypeScript', 'supabase', 'gitlab', 'java', 'Expo', 'mongodb', 'sentry', 'laravel', 'cloudflare'].map(name);
+import Lambda from './Lambda.astro';
+const keys = KEYBOARD.flat();
 ---
 <section id="stack" class="stack-section" aria-labelledby="stack-title">
   <div class="wrap">
@@ -20,17 +20,17 @@ const ring = ['rails', 'react', 'postgresql', 'git', 'spring', 'TypeScript', 'su
       <h2 id="stack-title" data-reveal>{es ? 'Mis herramientas' : 'Tools I work with'}</h2>
       <p class="lede">{es ? 'Rails y React en producción. Java y Spring Boot en proyectos propios.' : 'Rails and React in production. Java and Spring Boot in personal projects.'}</p>
     </header>
-  </div>
-
-  <div class="stage" aria-hidden="true" data-stack-ring style={`--n:${ring.length}`}>
-    <div class="tilt">
-      <div class="ring">
-        {ring.map((label, i) => <span class="face" style={`--i:${i}`}>{label}</span>)}
+    <div class="instrument">
+      <div class="board" role="group" aria-labelledby="stack-title">
+        {keys.map((key, index) => key.label
+          ? <button type="button" disabled data-note={key.note?.[lang]} style={`--delay:${(index%8 + Math.floor(index/8))*42}ms`}>
+              <img src={`/logos/${key.id}.${key.id === 'dbx' ? 'png' : 'svg'}`} loading="lazy" alt="" width="34" height="34" />
+              {key.label}
+            </button>
+          : <div aria-hidden="true" class={key.kind}>{key.kind === 'acc' && <Lambda />}{key.kind === 'space' && <span>_</span>}</div>)}
       </div>
+      <output aria-live="polite">{es ? 'Pulsa una tecla' : 'Press a key'}</output>
     </div>
-  </div>
-
-  <div class="wrap">
     <div class="rows">
       {groups.map((group, index) => (
         <div class="row">
@@ -42,32 +42,24 @@ const ring = ['rails', 'react', 'postgresql', 'git', 'spring', 'TypeScript', 'su
   </div>
 </section>
 <script>
-  // Mejora opcional: la cinta gira según el scroll. Sin bucle propio ni animación infinita.
-  const stage = document.querySelector<HTMLElement>('[data-stack-ring]');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  if (stage) {
-    let frame = 0;
-    let visible = false;
-    const update = () => {
-      frame = 0;
-      const { top, height } = stage.getBoundingClientRect();
-      const progress = (innerHeight - top) / (innerHeight + height);
-      stage.style.setProperty('--spin', `${(progress * 300 - 150).toFixed(1)}deg`);
-    };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const sync = () => {
-      removeEventListener('scroll', onScroll);
-      removeEventListener('resize', onScroll);
-      if (reduce.matches) {
-        stage.style.removeProperty('--spin');
-      } else if (visible) {
-        addEventListener('scroll', onScroll, { passive: true });
-        addEventListener('resize', onScroll, { passive: true });
-        update();
-      }
-    };
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { rootMargin: '10% 0px' }).observe(stage);
-    reduce.addEventListener('change', sync);
+  const board = document.querySelector<HTMLElement>('.board');
+  if (board) {
+    const output = board.parentElement!.querySelector('output')!;
+    const keys = Array.from(board.querySelectorAll('button'));
+    for (const key of keys) {
+      key.disabled = false;
+      key.addEventListener('click', () => {
+        board.querySelector('[data-selected]')?.removeAttribute('data-selected');
+        key.setAttribute('data-selected', '');
+        output.textContent = [key.textContent?.trim(), key.dataset.note].filter(Boolean).join(' · ');
+      });
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      board.classList.add('arrived');
+      observer.disconnect();
+    }, { threshold: .35 });
+    observer.observe(board);
   }
 </script>
 <style>
@@ -85,29 +77,44 @@ const ring = ['rails', 'react', 'postgresql', 'git', 'spring', 'TypeScript', 'su
   }
   .lede { margin: 0; max-width: 39ch; color: var(--soft); }
 
-  /* Cinta 3D: cilindro de caras con perspectiva, solo transform y custom properties. */
-  .stage {
-    --w: clamp(9rem, 19vw, 15rem);
-    --r: calc(var(--w) * 2.19); /* w / (2·tan(180° / 14)) */
-    --spin: 0deg;
-    position: relative; height: clamp(6.5rem, 15vw, 11rem); margin: clamp(2.5rem, 6vw, 5rem) 0;
-    perspective: 1100px; overflow: hidden; overflow: clip;
-    border-block: 1px solid var(--hair);
-    display: grid; place-items: center;
+  .instrument { perspective: 1300px; margin: 3rem auto; max-width: 930px; }
+  .board {
+    display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: clamp(5px,.7vw,10px);
+    padding: clamp(10px,1.8vw,22px); border-radius: 24px; background: linear-gradient(160deg,#bbbcc3,#666773);
+    box-shadow: inset 0 2px 3px white, inset 0 -3px 4px #343440, 0 9px #64656d, 0 12px #393a40, 0 26px 35px -10px #17172366;
+    transform: rotateX(22deg) rotateZ(-3deg);
   }
-  .tilt { transform-style: preserve-3d; transform: rotateX(-7deg); width: var(--w); height: 100%; display: grid; place-items: center; }
-  .ring {
-    position: relative; width: var(--w); height: 2.6em; transform-style: preserve-3d;
-    transform: translateZ(calc(var(--r) * -1)) rotateY(var(--spin));
-    font: 500 clamp(1.15rem, 2.9vw, 2.15rem)/1 var(--sans); letter-spacing: -.01em; text-transform: uppercase;
-    will-change: transform;
+  .board > * {
+    --travel: 0px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .45rem;
+    min-height: 64px; height: clamp(72px,7vw,100px); padding: 3px;
+    color: #242429; background: linear-gradient(150deg,#fff,#e3e3e7); border: 1px solid #fff;
+    border-radius: clamp(8px,1vw,15px); transform: translateY(calc(var(--travel) - 6px));
+    box-shadow: inset 0 -3px 4px #0001, 0 calc(6px - var(--travel)) #b3b3bd, 0 calc(8px - var(--travel)) 2px #25252e;
+    font: 600 clamp(.7rem,1vw,.88rem)/1.1 var(--sans); text-align: center;
   }
-  .face {
-    position: absolute; inset: 0; display: grid; place-items: center; white-space: nowrap;
-    color: var(--ink); backface-visibility: hidden;
-    transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--r));
+  button:enabled { cursor: pointer; transition: transform .16s var(--ease), box-shadow .16s var(--ease); }
+  button:enabled:is(:hover,:focus-visible) { --travel: -3px; }
+  button[data-selected] { background: #d7dcff; color: #151a9d; border-color: var(--pine); }
+  button:focus-visible { outline: 3px solid #131884; outline-offset: 1px; z-index: 1; }
+  button:enabled:active { --travel: 5px; }
+  img { object-fit: contain; width: 40%; height: 40%; }
+  .board .acc, .board .space {
+    color: white; background: linear-gradient(160deg,#4954fc,#1420cc); border-color: #7279ff;
+    box-shadow: 0 6px #101897, 0 8px 2px #101138;
   }
-  .face:nth-child(even) { color: var(--blue); }
+  .acc :global(svg) { width: 38%; fill: currentColor; }
+  .space { grid-column: span 6; font-size: 2rem; }
+  output { display: block; min-height: 3em; margin-top: 3rem; text-align: center; color: var(--pine); font: 500 .9rem/1.5 var(--mono); }
+  @media (prefers-reduced-motion:no-preference) {
+    .arrived button { animation: press .36s var(--delay) ease-in-out; }
+    @keyframes press { 50% { transform: translateY(-1px); box-shadow: 0 2px 2px #25252e; background: #d7dcff; } }
+  }
+  @media (max-width: 850px) {
+    .board { grid-template-columns: repeat(4,minmax(0,1fr)); transform: none; row-gap: 9px; border-radius: 16px; }
+    .space { grid-column: span 2; }
+    .board > * { overflow-wrap: anywhere; }
+  }
 
   .rows { border-bottom: 1px solid var(--hair); }
   .row { display: grid; grid-template-columns: minmax(9rem, .3fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 5vw, 4rem); padding: clamp(1.1rem, 2.4vw, 1.9rem) 0; border-top: 1px solid var(--hair); }
@@ -124,5 +131,5 @@ const ring = ['rails', 'react', 'postgresql', 'git', 'spring', 'TypeScript', 'su
     .row { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
     h3 { margin-top: 0; }
   }
-  @media (prefers-reduced-motion: reduce) { .ring { will-change: auto; } }
+
 </style>

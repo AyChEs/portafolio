@@ -1,0 +1,62 @@
+---
+interface Props { frame: string; alt: string; sizes: string }
+const { frame, alt, sizes } = Astro.props;
+const src = '/img/proyectos/darsi-' + frame;
+---
+<div class="device">
+  <div class="shell">
+    {Array.from({ length: 16 }, (_, i) => <i aria-hidden="true" style={`--z:${i - 16}`}></i>)}
+    <span>
+      <img src={src + '-870.webp'} srcset={src + '-435.webp 435w, ' + src + '-870.webp 870w'} sizes={sizes}
+        width="870" height="1743" alt={alt} loading="lazy" decoding="async" />
+    </span>
+  </div>
+</div>
+<script>
+  const motion = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  for (const phone of document.querySelectorAll<HTMLElement>('.device')) {
+    phone.addEventListener('pointermove', event => {
+      if (!motion.matches) return;
+      const rect = phone.getBoundingClientRect();
+      phone.style.setProperty('--dx', (event.clientX - rect.left) / rect.width - .5 + '');
+      phone.style.setProperty('--dy', (event.clientY - rect.top) / rect.height - .5 + '');
+    });
+    phone.addEventListener('pointerleave', () => {
+      phone.style.removeProperty('--dx');
+      phone.style.removeProperty('--dy');
+    });
+  }
+</script>
+<style>
+  .device { perspective: 1150px; container-type: inline-size; }
+  .shell {
+    position: relative; transform-style: preserve-3d; border-radius: 17% / 8.5%;
+    transform: rotateZ(var(--roll, 5deg)) rotateY(var(--yaw, -24deg)) rotateX(5deg);
+  }
+  i, span { display: block; border-radius: inherit; }
+  i {
+    position: absolute; inset: 0;
+    background: linear-gradient(174deg,#151b24 1%,#c9d2dc 6%,#4a505b 10%,#171c27 26%,#808895 65%,#323946 90%,#d1d6de 95%,#222833 99%);
+    transform: translateZ(calc(var(--z) * .55cqw));
+  }
+  i:first-child { box-shadow: 0 0 0 1px #171923, 2cqw 6cqw 10cqw #06073166; }
+  i:nth-child(8)::before, i:nth-child(8)::after {
+    content: ''; position: absolute; top: 20%; height: 9%; width: 2cqw; left: -1cqw;
+    background: linear-gradient(90deg,#181d24,#afb7c1,#272e38); border-radius: 1cqw;
+    transform: rotateY(-65deg); box-shadow: 0 22cqw 0 #404957;
+  }
+  i:nth-child(8)::after { left: auto; right: -1cqw; top: 27%; height: 14%; box-shadow: none; }
+  span { position: relative; overflow: hidden; box-shadow: 0 0 0 1px #101214; transform: translateZ(0); }
+  img { display: block; width: 100%; }
+  span::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(118deg,transparent 20%,#fff3 34%,transparent 42%) 45% 0 / 190% 100%;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .shell {
+      transform: rotateZ(var(--roll, 5deg)) rotateY(calc(var(--yaw, -24deg) + var(--dx,0) * 23deg)) rotateX(calc(5deg - var(--dy,0) * 17deg));
+      transition: transform .48s var(--ease);
+    }
+    span::after { background-position-x: calc(45% + var(--dx,0) * 90%); transition: background-position .3s ease-out; }
+  }
+</style>
