@@ -5,7 +5,7 @@ export function GET() {
   const cases = CASES.map((c) => `- [${c.title.en.replace(/\.$/, '')}](${PERSON.site}${ROUTES.en.cases}${c.slug.en}/): ${c.summary.en}`).join('\n');
   const text = `# ${PERSON.name} (Ayman Charoui)
 
-> Full-stack developer based in Tarragona, Spain. I build complete web applications, from the backend to the interface, and I take special care with the parts that cannot fail. Working remotely in Spain and abroad, or hybrid in Tarragona and Barcelona. Languages: Spanish, Catalan, Arabic (professional) and English (B2).
+> Junior full-stack developer based in Tarragona, Spain. I ship Rails and React features in production and build mobile apps end to end. Open to remote roles in Spain or hybrid roles in Tarragona or Barcelona. Languages: native Spanish and Catalan; Arabic level under review; English B2, no official certificate.
 
 Current job: full-stack developer at Etecnic since 2025, on a multi-tenant SaaS for EV charging management (Ruby on Rails). Earlier: web application development diploma and computer systems and networks diploma.
 

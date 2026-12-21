@@ -15,6 +15,6 @@ const alt = `${ROUTES['en'].cases}${c.slug['en']}/`;
 ---
 <Base lang={lang} title={`${c.title[lang].replace(/\.$/, '')} · Ayman Charoui`} description={c.summary[lang]} path={path} alt={alt}>
   <TopBar lang={lang} alt={alt} />
-  <main id="main"><CasePage lang={lang} index={i} /></main>
-  <Footer lang={lang} />
+  <main id="main" tabindex="-1"><CasePage lang={lang} index={i} /></main>
+  <Footer lang={lang} compact />
 </Base>

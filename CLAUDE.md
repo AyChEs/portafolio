@@ -1,5 +1,7 @@
 # Portafolio de Ayman Charoui
 
+La dirección editorial actual se documenta en [README.md](README.md). Lo que sigue describe la versión de octubre de 2026 y queda como referencia histórica.
+
 Portafolio personal para que me contraten como desarrollador full-stack y para aceptar proyectos freelance concretos, sin venderme como agencia.
 
 - Método: `FORMULA-MARCA-PORTAFOLIO.md`.

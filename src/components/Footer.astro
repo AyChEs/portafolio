@@ -1,32 +1,39 @@
 ---
-import { UI, PERSON, ROUTES, type Lang } from '../content/site';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
-const t = UI[lang];
+import { PERSON, ROUTES, type Lang } from '../content/site';
+const { lang, compact = false } = Astro.props as { lang: Lang; compact?: boolean };
+const es = lang === 'es';
 ---
-<footer id="contacto">
-  <div class="glow"></div>
+<footer id="contacto" class:list={['closing', { compact }]} aria-labelledby="contact-title">
   <div class="wrap">
-    <span class="k">{t.contactKicker}</span>
-    <p class="fbig">{t.talk.replace(/[.!]$/, '')}<i>.</i></p>
-    <div class="fl">
-      <span class="mail"><a id="mail" href={`mailto:${PERSON.email}`}>{PERSON.email}</a><button type="button" id="copy" data-copied={t.copied}>{t.copy}</button></span>
-      <div class="soc">
-        <a href={PERSON.linkedin} rel="me noopener" target="_blank">LinkedIn ↗</a>
-        <a href={PERSON.github} rel="me noopener" target="_blank">GitHub ↗</a>
-        <a href={PERSON.cv[lang]} download>CV ↓</a>
-      </div>
+    {!compact && <p class="chapter">05 <span>{es ? 'Contacto' : 'Contact'}</span></p>}
+    <h2 id="contact-title" data-reveal={!compact ? '' : undefined}>{es ? 'Hablemos' : 'Let’s talk'}<span>.</span></h2>
+    {!compact && <p class="closing-intro">{es ? 'Busco un puesto full-stack junior con Rails, Java/Spring o React/TypeScript. Remoto en España o híbrido en Tarragona o Barcelona.' : 'I’m looking for a junior full-stack role with Rails, Java/Spring or React/TypeScript. Remote in Spain or hybrid in Tarragona or Barcelona.'}</p>}
+    <div class="closing-links">
+      <a class="pill primary" href={`mailto:${PERSON.email}`}>{PERSON.email} <span aria-hidden="true">↗</span></a>
+      <a class="pill" href={PERSON.github}>GitHub <span aria-hidden="true">↗</span></a>
+      <a class="pill" href={PERSON.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="pill" href={PERSON.cv[lang]} download>{es ? 'Descargar CV' : 'Download CV'} <span aria-hidden="true">↓</span></a>
     </div>
-    <div class="legal"><span>{PERSON.name} · Tarragona</span><a href={ROUTES[lang].legal}>{t.legal}</a></div>
+    {!compact && <p class="languages">{es ? 'Español y catalán nativos · Árabe, nivel en revisión · Inglés B2 sin certificado oficial' : 'Native Spanish and Catalan · Arabic level under review · English B2, no official certificate'}</p>}
+    <div class="footer-end">
+      <span>Ayman Charoui · Tarragona</span>
+      <a href={ROUTES[lang].legal}>{es ? 'Aviso legal y privacidad' : 'Legal notice & privacy'}</a>
+    </div>
   </div>
 </footer>
-<script>
-  const b = document.getElementById('copy');
-  b?.addEventListener('click', async () => {
-    const mail = document.getElementById('mail')?.textContent ?? '';
-    try { await navigator.clipboard.writeText(mail); } catch { return; }
-    const prev = b.textContent;
-    b.textContent = b.dataset.copied ?? '';
-    setTimeout(() => { b.textContent = prev; }, 1600);
-  });
-</script>
+<style>
+  .closing { background:radial-gradient(ellipse 75% 30% at 50% 111%,#2531ff,transparent),var(--ink); color: var(--paper); padding: clamp(4.25rem, 9vw, 9rem) 0 1rem; }
+  .closing.compact { padding-top: clamp(3rem, 6vw, 5rem); }
+  .closing .chapter { color: #ccc; }
+  h2 { text-transform: uppercase; font: 500 clamp(4.25rem, 14.5vw, 13.5rem)/.85 var(--sans); letter-spacing: -.085em; margin: .14em 0 .13em; }
+  h2 span { color: #7481ff; }
+  .compact h2 { font-size: clamp(3rem, 7vw, 6.75rem); margin: 0 0 .25em; }
+  .closing-intro { font-size: clamp(1.05rem, 1.9vw, 1.5rem); line-height: 1.35; max-width: 47ch; margin: 0 0 1.6rem; }
+  .closing-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .closing-links .pill { border-color: #8e8e94; }
+  .closing-links .primary { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  @media (hover: hover) { .closing-links .pill:hover { background: var(--sage); color: var(--ink); } }
+  .languages { font: 400 .8rem/1.65 var(--mono); margin: 1.6rem 0 0; color: #ddd; }
+  .footer-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding-top: .5rem; margin-top: clamp(2.5rem, 7vw, 6rem); border-top: 1px solid #8e8e94; font: 400 .77rem/1.4 var(--mono); }
+  .footer-end a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
+</style>

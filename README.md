@@ -1,37 +1,26 @@
 # Portafolio de Ayman Charoui
 
-Web personal para presentarme como desarrollador full-stack y, cuando encaje, recibir proyectos concretos.
-Astro en Cloudflare Pages, bilingüe (español e inglés), claro y oscuro según el sistema.
+Portafolio bilingüe para candidaturas full-stack junior. Darsi abre los casos como producto propio en proceso de publicación. Etecnic aporta experiencia en producción.
 
-- **Marca y reglas:** `CLAUDE.md` (lo que cualquier agente debe obedecer) y `docs/marca/ESTUDIO-DE-MARCA.md`.
-- **Posicionamiento:** `.agents/product-marketing.md`.
-- **Referencias visuales aprobadas:** `docs/marca/referencias/`.
-- **Despliegue:** `docs/DESPLIEGUE.md`. **Pendientes:** `docs/PENDIENTES.md`.
+## Ejecutar y verificar
 
-## Estructura
-
-```
-src/content/site.ts     todo el texto ES/EN, los casos y el teclado
-src/components/         Hero, Cases, Stack (teclado 3D), How, About, Freelance, Footer, CasePage, Legal
-src/scripts/            brand.ts (animación del logo) y keyboard.ts (Three.js, carga diferida)
-src/pages/              /es/, /en/, casos, aviso legal, sitemap.xml y llms.txt
-functions/              contacto (Turnstile + Resend) e idioma según el navegador
-public/                 logos (Devicon, Simple Icons), capturas, CV, _headers
-docs/terceros/          licencias de lo que no es mío
-```
-
-## Comandos
+Con Node.js 22.12 o posterior:
 
 ```bash
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # dist/
+npm ci
+npm run dev
+npm run check
+npm run build
+npx playwright install chromium
+npm run audit
+npm run lhci:mobile
 ```
 
-## Calidad medida
+Astro genera la web estática en `dist/`. Las rutas públicas incluyen `/en/`, `/es/`, los seis casos en ambos idiomas, el aviso legal, el CV y `llms.txt`. Cloudflare Pages conserva la selección de idioma en la raíz. El contacto abre un correo.
 
-Lo comprueba el CI (GitHub Actions) en cada PR: `npm run check` (tipos), `npm run build`, `npm run audit` (las 11 páginas a 390 y 1440 px en claro y oscuro, sin desplazamiento horizontal, sin errores de consola ni imágenes rotas) y `npm run lhci` + `npm run lhci:mobile` (Lighthouse ≥ 95 en rendimiento, accesibilidad, buenas prácticas y SEO; inicio, un caso y aviso legal).
+## Diseño y recursos
 
-## Licencias
-
-Código y textos: propios. Tipografías (SIL OFL), Three.js (MIT), Devicon (MIT) y Simple Icons (CC0) en `docs/terceros/`.
+- Tinta, gris y azul eléctrico. El terminal de portada es una ilustración original generada con OpenAI ImageGen para este portafolio. La textura de grano es propia.
+- [Inter Tight](docs/terceros/inter-tight-OFL.txt) e [IBM Plex Mono](docs/terceros/ibm-plex-mono-OFL.txt), SIL Open Font License 1.1.
+- [Lenis](docs/terceros/lenis-MIT.txt), MIT. [GSAP y ScrollTrigger](https://gsap.com/community/standard-license/), licencia estándar de GSAP. El motion se activa después de empezar a desplazarse, en escritorio y con movimiento permitido.
+- Las pantallas de Darsi proceden de su repositorio. LaComu, Joves Units, Zellige y CineFlow reutilizan las capturas del portafolio anterior. En Etecnic se indica que no hay una captura autorizada y el caso conserva el diagrama explicativo.

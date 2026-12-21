@@ -1,4 +1,6 @@
-# Reglas comunes de todas las sesiones (portafolio)
+# Reglas del plan de octubre de 2026
+
+Este documento describe el plan anterior. El [README](../README.md) recoge los comandos y la dirección editorial vigentes en la rama del rediseño.
 
 Léelo entero antes de empezar. **`CLAUDE.md` en la raíz manda sobre todo**: léelo también, entero, antes de tocar nada.
 

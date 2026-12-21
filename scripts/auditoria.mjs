@@ -1,4 +1,4 @@
-// Auditoría de páginas: 11 páginas × 390/1440 px × claro/oscuro (44 combinaciones).
+// Auditoría de portadas, casos y avisos legales a 390/1440 px, en claro y oscuro.
 // Comprueba: errores de consola, errores de página, desplazamiento horizontal e imágenes rotas.
 // Arranca `astro preview --port 4321` (o usa BASE_URL si se pasa, p. ej. contra un servidor ya levantado).
 // Capturas solo con --capturas (se guardan en plan/capturas/auditoria/).
@@ -14,6 +14,12 @@ const PAGES = [
   '/',
   '/es/',
   '/en/',
+  '/es/casos/darsi/',
+  '/es/casos/lacomu/',
+  '/es/casos/jups/',
+  '/en/cases/darsi/',
+  '/en/cases/lacomu/',
+  '/en/cases/jups/',
   '/es/casos/facturacion-saas-recarga/',
   '/es/casos/zellige-hotels/',
   '/es/casos/cineflow/',

@@ -1,0 +1,33 @@
+---
+import type { Lang } from '../content/site';
+const { lang } = Astro.props as { lang: Lang };
+const es = lang === 'es';
+---
+<section class="manifesto" id="enfoque" aria-labelledby="approach">
+  <div class="wrap manifesto-layout">
+    <h2 class="chapter" id="approach">01 <span>{es ? 'Cómo trabajo' : 'How I work'}</span></h2>
+    <div class="manifesto-lines">
+      {es ? <>
+        <p data-line>Construyo el producto completo, de la <mark>base de datos</mark> a la <mark>interfaz</mark>.</p>
+        <p data-line>En producción, pruebo las partes de las que depende la gente.</p>
+        <p data-line>Sigo aprendiendo y soy claro sobre lo que puedo asumir hoy.</p>
+      </> : <>
+        <p data-line>I build the whole product, from the <mark>database</mark> to the <mark>interface</mark>.</p>
+        <p data-line>In production, I test the parts people rely on.</p>
+        <p data-line>I’m still learning, and I’m clear about what I can own today.</p>
+      </>}
+    </div>
+  </div>
+</section>
+<style>
+  .manifesto { background:var(--ink); color:#fafafa; }
+  .manifesto-layout { min-height:85svh; display:grid; align-content:center; gap:3rem; padding-block:5rem; }
+  .chapter { color:#ccc; margin:0; }
+  .manifesto-lines { font:500 clamp(1.7rem,4.35vw,5rem)/1.01 var(--sans); text-transform:uppercase; letter-spacing:-.055em; max-width:32ch; }
+  p { margin:0 0 .4em; }
+  mark { color:white; background:#303edf; padding:.04em .38em; border-radius:999px; font:400 .63em/1.26 var(--mono); letter-spacing:-.06em; vertical-align:.1em; white-space:nowrap; }
+  @media(min-width:950px) and (min-height:720px) and (prefers-reduced-motion:no-preference) {
+    .manifesto { min-height:155svh; }
+    .manifesto-layout { position:sticky; top:0; min-height:100svh; }
+  }
+</style>
