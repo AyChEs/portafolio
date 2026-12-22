@@ -1,14 +1,20 @@
 ---
 import { UI, ROUTES, type Lang } from '../content/site';
-const { lang, alt, home = false } = Astro.props as { lang: Lang; alt: string; home?: boolean };
+import Lambda from './Lambda.astro';
+const { lang, home = false } = Astro.props as { lang: Lang; alt?: string; home?: boolean };
 const es = lang === 'es';
 const base = home ? '' : ROUTES[lang].home;
-const other = es ? 'en' : 'es';
+// Destino del logotipo: el inicio de esta misma página en su idioma.
+const homeHref = home ? '#inicio' : ROUTES[lang].home;
 ---
 <a class="skip" href="#main">{UI[lang].skip}</a>
 <header class="float-bar">
   <nav aria-label={es ? 'Principal' : 'Main'} class="nav-shell" data-section-nav={home ? '' : undefined}>
-    <details>
+    <a class="brand" href={homeHref} title={es ? 'Volver al inicio' : 'Back to top'}>
+      <span class="logo"><span class="sr-only">A</span><Lambda />yman<b aria-hidden="true">.</b></span>
+      <span class="brand-hint" aria-hidden="true">↑ {es ? 'Inicio' : 'Top'}</span>
+    </a>
+    <details class="sections">
       <summary><span class="closed">{es ? 'Menú' : 'Menu'}</span><span class="expanded">{es ? 'Secciones' : 'Sections'}</span><span class="expanded">{es ? 'Cerrar' : 'Close'}</span></summary>
       <div class="menu">
         <a href={`${base}#inicio`} aria-current={home ? 'location' : undefined}>{es ? 'Inicio' : 'Home'}</a>
@@ -21,62 +27,97 @@ const other = es ? 'en' : 'es';
         <a href={`${base}#proceso`}>{es ? 'Proceso' : 'Process'}</a>
         <a href={`${base}#tarifas`}>{es ? 'Tarifas' : 'Pricing'}</a>
         <a href={`${base}#contacto`}>{es ? 'Contacto' : 'Contact'}</a>
-        <a href={alt} hreflang={other} lang={other} data-lang-switch={other}>{es ? 'English' : 'Español'}</a>
       </div>
     </details>
-    <a class="nav-contact" href={`${base}#contacto`}>{es ? 'Contacto' : 'Contact'} <span aria-hidden="true">↗</span></a>
+    <div class="right">
+      <div class="lang" role="group" aria-label={es ? 'Idioma' : 'Language'}>
+        <a href={es ? homeHref : ROUTES.es.home} hreflang="es" lang="es" data-lang-switch="es" aria-current={es ? 'true' : undefined} aria-label="Español, ES">ES</a>
+        <a href={es ? ROUTES.en.home : homeHref} hreflang="en" lang="en" data-lang-switch="en" aria-current={es ? undefined : 'true'} aria-label="English, EN">EN</a>
+      </div>
+      <a class="nav-contact" href={`${base}#contacto`}>{es ? 'Contacto' : 'Contact'} <span aria-hidden="true">↗</span></a>
+    </div>
   </nav>
 </header>
 <style>
   .float-bar { position: fixed; inset: .8rem 0 auto; z-index: 20; display: flex; justify-content: center; padding-inline: .5rem; pointer-events: none; }
-  .nav-shell { display:flex; gap:5px; pointer-events:auto; position:relative; font-size:.94rem; font-weight:500; color:white; }
-  details,.nav-contact { background:#1b1b1dcf; backdrop-filter:blur(22px); border-radius:22px; box-shadow:0 7px 22px #0002; }
+  .nav-shell { display:flex; align-items:start; gap:5px; pointer-events:auto; position:relative; font-size:.94rem; font-weight:500; color:white; }
+  details,.nav-contact,.brand,.lang { background:#1b1b1dcf; backdrop-filter:blur(22px); border-radius:22px; box-shadow:0 7px 22px #0002; }
+
+  /* Logotipo que vuelve al inicio */
+  .brand { min-height:44px; display:flex; align-items:center; gap:.5rem; padding:0 .95rem; overflow:hidden; transition:background .2s; }
+  .brand:hover,.brand:focus-visible { background:#2a2a2ecf; }
+  .logo { display:inline-flex; align-items:center; font:700 1.02rem/1 var(--sans); letter-spacing:-.02em; }
+  .logo :global(svg) { width:.62em; height:.72em; fill:currentColor; margin-right:.02em; }
+  .logo b { color:#5b73ff; }
+  .brand-hint { font:400 .68rem var(--mono); text-transform:uppercase; color:#cfcfd6; max-width:0; opacity:0; white-space:nowrap; transition:max-width .26s var(--ease),opacity .2s; }
+  .brand:hover .brand-hint,.brand:focus-visible .brand-hint { max-width:5rem; opacity:1; }
+
   details { width:100px; transition:width .26s var(--ease); }
-  details[open] { width:min(300px,100vw - 150px); }
+  details[open] { width:min(300px,100vw - 160px); }
   summary,.nav-contact { min-height:44px; display:flex; align-items:center; justify-content:space-between; padding:0 1rem; cursor:pointer; }
   summary::-webkit-details-marker { display:none; }
   summary::after,.menu a[aria-current]::after { content:''; width:7px; height:7px; border-radius:50%; background:white; }
   .expanded,details[open] summary::after,details[open] .closed { display:none; }
   details[open] .expanded { display:block; font:400 .72rem var(--mono); text-transform:uppercase; color:#eee; }
-  .nav-contact { align-self:start; padding-right:6px; gap:.9rem; }
+
+  .right { display:flex; align-items:start; gap:5px; }
+  /* Selector de idioma siempre visible */
+  .lang { display:flex; align-items:center; padding:0 .25rem; gap:.1rem; }
+  .lang a { min-width:34px; min-height:44px; display:grid; place-items:center; border-radius:16px; font:600 .8rem var(--mono); color:#b7b7be; transition:color .2s,background .2s; }
+  .lang a:hover { color:white; }
+  .lang a[aria-current] { color:var(--ink); background:white; }
+
+  .nav-contact { gap:.9rem; padding-right:6px; }
   .nav-contact span { background:#3846ff; border-radius:50%; width:32px; height:32px; display:grid; place-items:center; transition:transform .23s; font-size:1.2rem; }
   .nav-contact:hover span { transform:rotate(45deg); }
+
   .menu { counter-reset:section; padding:0 10px 10px; max-height:calc(100dvh - 82px); overflow:auto; }
   details[open] .menu { animation:unfold .28s var(--ease); }
   @keyframes unfold { from { clip-path:inset(0 0 100%); transform:translateY(-8px); } to { clip-path:inset(0); } }
   .menu a { counter-increment:section; display:grid; grid-template-columns:2.4rem 1fr 1rem; align-items:center; min-height:44px; font-size:1.08rem; letter-spacing:-.02em; padding-inline:10px; border-radius:10px; transition:background .2s; }
   .menu a::before { content:counter(section,decimal-leading-zero); font:400 .75rem var(--mono); color:#ddd; }
-  .menu a:last-child { border-top:1px solid #ffffff36; }
   .menu a:hover,.menu a:focus-visible { background:#ffffff20; }
   .menu a:not([aria-current]):is(:hover,:focus-visible)::after { content:'→'; }
+
+  @media(max-width:620px) {
+    .brand-hint { display:none; }
+    .brand { padding-inline:.8rem; }
+    .nav-contact span { width:28px; height:28px; font-size:1.05rem; }
+  }
   @media(max-width:460px) {
-    details[open] { width:min(58vw,100vw - 132px); }
-    .nav-contact { gap:.45rem; padding-left:.65rem; }
+    .nav-shell { font-size:.88rem; }
+    details[open] { width:min(66vw,100vw - 150px); }
+    .nav-contact { padding-left:.7rem; gap:.4rem; }
+    .lang a { min-width:30px; }
     .menu a { grid-template-columns:1.7rem 1fr .65rem; padding-inline:4px; font-size:1rem; }
-    details[open] .expanded { font-size:.63rem; }
+  }
+  @media(max-width:380px) {
+    .nav-contact { display:none; }
   }
   .nav-shell :focus-visible { outline-offset:-3px; outline:2px solid white; }
 </style>
 <script>
-  const menu = document.querySelector('details')!;
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu.open) {
-      menu.open = false;
-      menu.querySelector('summary')?.focus();
-    }
-  });
-  document.addEventListener('click', event => {
-    if (event.target instanceof Element && !event.target.closest('summary')) menu.open = false;
-  });
-  document.addEventListener('focusin', event => {
-    if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
-  });
+  const menu = document.querySelector('details.sections') as HTMLDetailsElement;
+  if (menu) {
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (event.target instanceof Element && !event.target.closest('details.sections')) menu.open = false;
+    });
+    document.addEventListener('focusin', event => {
+      if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    });
+  }
   document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((link) => {
     link.addEventListener('click', () => {
       document.cookie = `lang=${link.dataset.langSwitch}; path=/; max-age=31536000; samesite=lax`;
     });
   });
-  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-section-nav] a[href^="#"]'));
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-section-nav] .menu a[href^="#"]'));
   const targets = links.map((link) => ({ link, section: document.getElementById(link.hash.slice(1)) }));
   if (targets.length) {
     let frame = 0;

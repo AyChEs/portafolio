@@ -99,6 +99,23 @@ const plans = [
           </div>
         ))}
         <p class="note">{tx('Precios sin IVA. El precio final depende del alcance, las integraciones y el plazo, y te lo doy cerrado antes de empezar.', 'Prices exclude VAT. The final price depends on scope, integrations and timeline, and I fix it with you before we start.')}</p>
+        <details class="why">
+          <summary>{tx('¿Por qué estos precios?', 'Why these prices?')}</summary>
+          <div class="why-body">
+            <p>{tx('Son precios de partida, pensados para mi primera etapa como freelance: por debajo de la media del mercado en España, a cambio de empezar a construir casos y referencias.', 'These are starting prices for my first stage as a freelancer: below the Spanish market average, in exchange for building up projects and references.')}</p>
+            <ul role="list">
+              <li>{tx('Una landing suele costar de 600 a 1.500 €, y una web corporativa de 800 a 2.500 € en España.', 'A landing page usually runs €600–1,500, and a business site €800–2,500 in Spain.')}</li>
+              <li>{tx('La tarifa media por hora en desarrollo es de unos 50 €; en perfiles junior-mid, de 25 a 45 €. La mía es de 30 €.', 'The average development rate is around €50/h; for junior-mid profiles, €25–45. Mine is €30.')}</li>
+              <li>{tx('Una primera versión de app freelance arranca sobre los 1.500 €; las agencias parten de unos 8.000 €.', 'A freelance first app version starts around €1,500; agencies start near €8,000.')}</li>
+            </ul>
+            <p class="src">{tx('Rangos de 2026 de ', '2026 ranges from ')}
+              <a href="https://bierzoseo.com/cuanto-cuesta-una-pagina-web/" rel="nofollow noopener">BierzoSEO</a>,
+              <a href="https://www.proposalforge.es/es/blog/cuanto-cobrar-pagina-web-2026" rel="nofollow noopener">ProposalForge</a> ({tx('datos de freelancermap', 'freelancermap data')}),
+              <a href="https://freelanceconnect.es/comunidad/cuanto-cobra-un-desarrollador-freelance-en-espana-en-2026-tarifas-por-especialidad/" rel="nofollow noopener">FreelanceConnect</a> {tx('y', 'and')}
+              <a href="https://www.adrianpozo.es/blog/cuanto-cuesta-crear-app-espana-2026" rel="nofollow noopener">Adrián Pozo</a>.
+            </p>
+          </div>
+        </details>
       </div>
     </div>
   </div>
@@ -182,6 +199,18 @@ const plans = [
   .inc li { display: flex; gap: .7rem; align-items: baseline; padding: .7rem 0; border-bottom: 1px solid #ffffff1f; font-size: .95rem; line-height: 1.4; }
   .inc li::before { content: '✓'; flex: none; display: grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 50%; border: 1px solid #ffffff66; font-size: .65rem; }
   .note { margin: 1.25rem 0 0; font: 400 .76rem/1.6 var(--mono); color: #c3c3ca; max-width: 70ch; }
+  .why { margin: 1rem 0 0; max-width: 70ch; }
+  .why summary { cursor: pointer; display: inline-flex; min-height: 44px; align-items: center; gap: .5rem; font: 500 .9rem var(--sans); color: white; }
+  .why summary::marker { content: ''; }
+  .why summary::-webkit-details-marker { display: none; }
+  .why summary::before { content: '+'; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border: 1px solid #ffffff66; border-radius: 50%; font-size: .9rem; }
+  .why[open] summary::before { content: '\2013'; }
+  .why summary:focus-visible { outline: 2px solid white; outline-offset: 3px; border-radius: 6px; }
+  .why-body { padding: .3rem 0 0 .2rem; }
+  .why-body p, .why-body li { font: 400 .82rem/1.55 var(--mono); color: #c3c3ca; }
+  .why-body ul { margin: .6rem 0; padding-left: 1.1rem; }
+  .why-body li { margin-bottom: .35rem; }
+  .why-body .src a { color: #93C5FD; text-decoration: underline; text-underline-offset: .2em; }
   @media (max-width: 760px) {
     .plan { grid-template-columns: minmax(0, 1fr); }
     .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
