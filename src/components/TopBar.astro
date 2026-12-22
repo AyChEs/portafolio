@@ -17,7 +17,6 @@ const homeHref = home ? '#inicio' : ROUTES[lang].home;
     <details class="sections">
       <summary><span class="closed">{es ? 'Menú' : 'Menu'}</span><span class="expanded">{es ? 'Secciones' : 'Sections'}</span><span class="expanded">{es ? 'Cerrar' : 'Close'}</span></summary>
       <div class="menu">
-        <a href={`${base}#inicio`} aria-current={home ? 'location' : undefined}>{es ? 'Inicio' : 'Home'}</a>
         <a href={`${base}#enfoque`}>{es ? 'Enfoque' : 'Approach'}</a>
         <a href={`${base}#sobre-mi`}>{es ? 'Sobre mí' : 'About me'}</a>
         <a href={`${base}#experiencia`}>{es ? 'Experiencia' : 'Experience'}</a>

@@ -134,3 +134,23 @@ img{height:auto}
 .grp + .grp { margin-top: 1.6rem; }
 .case-vid { padding: .9rem 0 0; }
 .crumb a { display: inline-flex; min-height: 44px; align-items: center; }
+
+/* Fundido suave entre páginas del mismo origen (View Transitions entre documentos).
+   Afecta sobre todo al cambio ES/EN; en navegadores sin soporte, la navegación es normal. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: .38s;
+    animation-timing-function: cubic-bezier(.23, 1, .32, 1);
+  }
+  ::view-transition-old(root) { animation-name: lang-out; }
+  ::view-transition-new(root) { animation-name: lang-in; }
+  @keyframes lang-out { to { opacity: 0; transform: translateY(-6px); } }
+  @keyframes lang-in { from { opacity: 0; transform: translateY(8px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
