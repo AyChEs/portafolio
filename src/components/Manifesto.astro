@@ -29,9 +29,9 @@ const focus = es
   .manifesto,.about { background:var(--ink); color:white; }
   .focus-stage { min-height:82svh; display:grid; place-items:center; padding:5rem 6vw; }
   .focus-stage p { font:500 clamp(1.5rem,2.5vw,2.5rem)/1.08 var(--sans); text-transform:uppercase; letter-spacing:-.035em; max-width:50ch; margin:0; text-wrap:balance; }
-  @media(min-width:761px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-    .manifesto { min-height:156svh; }
-    .focus-stage { position:sticky; top:0; min-height:100svh; }
+  @media(prefers-reduced-motion:no-preference) {
+    :global(html.motion) .manifesto { min-height:156svh; }
+    :global(html.motion) .focus-stage { position:sticky; top:0; min-height:100svh; }
   }
   .about { min-height:100svh; position:relative; isolation:isolate; display:grid; align-items:center; padding:7rem 6vw 7rem 54%; overflow:clip; }
   .about img,.about::before { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:30% center; z-index:-2; }

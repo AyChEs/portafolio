@@ -1,4 +1,7 @@
-const desktop = matchMedia('(min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+// Las animaciones corren en cualquier tamaño; solo se desactivan con «reducir movimiento».
+const allowMotion = matchMedia('(prefers-reduced-motion: no-preference)');
+// Las escenas fijadas que apilan tarjetas sobre una palabra necesitan las 4 columnas del escritorio.
+const wideStage = matchMedia('(min-width: 1101px) and (min-height: 640px)');
 
 let stopMotion: (() => void) | undefined;
 
@@ -6,7 +9,7 @@ async function startMotion() {
   const [{ gsap }, { ScrollTrigger }, { default: Lenis }] = await Promise.all([
     import('gsap'), import('gsap/ScrollTrigger'), import('lenis'),
   ]);
-  if (!desktop.matches || stopMotion) return;
+  if (!allowMotion.matches || stopMotion) return;
 
   gsap.registerPlugin(ScrollTrigger);
   // Las secciones con escenas fijadas cambian de maquetación solo cuando el motion está activo.
@@ -50,24 +53,39 @@ async function startMotion() {
       y: 44, scale: .86, ease: 'power2.out',
       scrollTrigger: { trigger: '#casos', start: 'top 80%', end: 'top 20%', scrub: .25 },
     });
-    // Servicios: la palabra queda fija y las tarjetas suben una a una por encima (solo con 4 columnas).
-    if (matchMedia('(min-width: 1101px) and (min-height: 640px)').matches && document.querySelector('.services')) {
+    // Servicios: en escritorio la palabra queda fija y las tarjetas suben una a una por encima
+    // (necesita las 4 columnas). En móvil, cada tarjeta entra al aparecer en pantalla.
+    if (wideStage.matches && document.querySelector('.services')) {
       document.documentElement.classList.add('motion-services');
       gsap.timeline({ scrollTrigger: { trigger: '.services .stage', start: 'center center', end: '+=150%', pin: true, scrub: .35 } })
         .from('.services .word', { scale: 1.18, ease: 'none', duration: 1 }, 0)
         .from('.services .card', { yPercent: 135, rotate: (i: number) => (i % 2 ? 4 : -4), stagger: .22, duration: .6, ease: 'power2.out' }, 0.05)
         .to('.services .word', { color: '#c9c9ce', ease: 'none', duration: .6 }, .5);
+    } else if (document.querySelector('.services')) {
+      gsap.from('.services .word', {
+        scale: 1.12, ease: 'power2.out', duration: .7,
+        scrollTrigger: { trigger: '.services .stage', start: 'top 85%', once: true },
+      });
+      gsap.from('.services .card', {
+        y: 46, opacity: 0, stagger: .12, duration: .55, ease: 'power2.out',
+        scrollTrigger: { trigger: '.services .cards', start: 'top 82%', once: true },
+      });
     }
 
-    // Proceso: la línea se llena y cada paso se enciende al llegar.
-    if (document.querySelector('.process .rail')) {
+    // Proceso: en escritorio la línea se llena mientras se fija. En móvil, los pasos entran escalonados.
+    if (wideStage.matches && document.querySelector('.process .rail')) {
       gsap.timeline({ scrollTrigger: { trigger: '.process', start: 'center center', end: '+=120%', pin: true, scrub: .35 } })
         .fromTo('.process .fill', { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: 1 }, 0)
         .fromTo('.process .dot', { left: '0%' }, { left: '100%', ease: 'none', duration: 1 }, 0)
         .from('.process .step', { opacity: .12, y: 34, stagger: .2, duration: .2, ease: 'power2.out' }, 0);
+    } else if (document.querySelector('.process .step')) {
+      gsap.from('.process .step', {
+        opacity: 0, y: 30, stagger: .14, duration: .5, ease: 'power2.out',
+        scrollTrigger: { trigger: '.process .steps', start: 'top 82%', once: true },
+      });
     }
 
-    // Tarifas: la imagen central crece hasta llenar la pantalla y las palabras se apartan.
+    // Tarifas: la imagen central crece hasta llenar la pantalla y las palabras se apartan. Funciona en todos los tamaños.
     if (document.querySelector('.fees .intro')) {
       gsap.timeline({ scrollTrigger: { trigger: '.fees .intro-row', start: 'top top', end: '+=130%', pin: true, scrub: .35 } })
         .to('.fees .media', { width: '100vw', height: '100vh', borderRadius: 0, ease: 'power1.inOut', duration: 1 }, 0)
@@ -104,13 +122,13 @@ async function startMotion() {
 }
 
 function afterScroll() {
-  if (desktop.matches) void startMotion().catch(() => {
+  if (allowMotion.matches) void startMotion().catch(() => {
     // Si falla la carga, siguen disponibles el scroll nativo y todo el contenido.
   });
 }
 
 function updateMotionPreference() {
-  if (desktop.matches) {
+  if (allowMotion.matches) {
     addEventListener('scroll', afterScroll, { passive: true, once: true });
     if (scrollY > 0 || location.hash) afterScroll();
   } else {
@@ -119,5 +137,5 @@ function updateMotionPreference() {
   }
 }
 
-desktop.addEventListener('change', updateMotionPreference);
+allowMotion.addEventListener('change', updateMotionPreference);
 updateMotionPreference();
