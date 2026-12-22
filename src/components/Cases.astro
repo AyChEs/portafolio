@@ -1,0 +1,246 @@
+---
+import DarsiPhone from './DarsiPhone.astro';
+import { CASES, ROUTES, type Lang } from '../content/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const tx = (a: string, b: string) => (es ? a : b);
+
+const caseHref = (c: (typeof CASES)[number]) => `${ROUTES[lang].cases}${c.slug[lang]}/`;
+// srcset con las variantes -720 y -1080 más el original (sin sufijo) a su ancho real.
+const srcsetOf = (base: string, original: number, mids = [720, 1080]) =>
+  [...mids.map((w) => `/img/proyectos/${base}-${w}.webp ${w}w`), `/img/proyectos/${base}.webp ${original}w`].join(', ');
+
+type Extra = {
+  name: string;
+  problem: string;
+  focus: string;
+  sizes: string;
+  placeholder?: { title: string; note: string };
+};
+const extras: Record<string, Extra> = {
+  darsi: {
+    name: 'Darsi',
+    focus: tx('Móvil · Publicación en curso', 'Mobile · Release in progress'),
+    problem: tx('¿Cómo comprobar una respuesta sin salir de la partida? En mi app de trivia islámica, cada explicación incluye la fuente en español o en inglés.', 'How do you check an answer without leaving the round? My Islamic quiz app shows a source alongside each explanation in Spanish or English.'),
+    sizes: '240px',
+  },
+  lacomu: {
+    name: 'LaComu',
+    problem: tx(
+      'El mapa y las listas costaban de usar en móvil. Rediseñé la navegación y corregí 39 problemas de accesibilidad en siete páginas.',
+      'The map and lists were hard to use on a phone. I reworked navigation and fixed 39 accessibility issues across seven pages.',
+    ),
+    focus: tx('Accesibilidad móvil', 'Mobile accessibility'),
+    sizes: '(max-width: 760px) 100vw, 58vw',
+  },
+  saas: {
+    name: 'Etecnic',
+    problem: tx(
+      'Cada operador de recarga necesita su propia marca e idioma en las facturas. Migré los PDF a plantillas HTML y CSS y añadí su generación al proceso de integración continua.',
+      'Each charging operator needs invoices in its own language and branding. I moved PDF generation to HTML and CSS templates and added it to continuous integration.',
+    ),
+    focus: tx('Facturación en producción', 'Production billing'),
+    sizes: '33vw',
+    placeholder: {
+      title: tx('Sin captura pública', 'No public screenshot'),
+      note: tx('Software de gestión de puntos de recarga', 'EV charging management software'),
+    },
+  },
+  jups: {
+    name: 'Joves Units del Poble-sec',
+    problem: tx(
+      'La asociación quería que el barrio conociera sus actividades. Organicé la web en tres idiomas y migré 208 noticias del blog.',
+      'The youth association wanted neighbours to find its activities. I organised the site in three languages and migrated 208 posts from the old blog.',
+    ),
+    focus: tx('Diseño web y contenidos', 'Web design and content'),
+    sizes: '(max-width: 760px) 100vw, 75vw',
+  },
+  zellige: {
+    name: 'Zellige Hotels',
+    problem: tx(
+      '¿Qué puede cambiar recepción en una reserva? Definí los permisos de cuatro perfiles en Spring Security y adapté las vistas de React a cada uno.',
+      'What can a receptionist change on a booking? I defined permissions for four roles in Spring Security and matched the React views to each role.',
+    ),
+    focus: tx('Permisos y reservas', 'Booking permissions'),
+    sizes: '(max-width: 760px) 100vw, 58vw',
+  },
+  cineflow: {
+    name: 'CineFlow',
+    problem: tx(
+      '¿Qué pasa si dos personas eligen la misma butaca? En este proyecto de equipo, la reserva temporal protege el asiento durante el pago.',
+      'What if two people choose the same seat? In this team project, a temporary hold keeps the seat reserved during checkout.',
+    ),
+    focus: tx('Pagos y concurrencia', 'Payments and concurrency'),
+    sizes: '(max-width: 760px) 100vw, 58vw',
+  },
+};
+// Anchos reales de los originales de portada (el resto de tamaños los genera -720 y -1080).
+const ORIGINAL_W: Record<string, number> = { lacomu: 1440, jups: 1920, zellige: 1440, cineflow: 1440 };
+
+const projects = CASES.map((c) => {
+  const e = extras[c.id];
+  const v = c.visual;
+  const shot = v.type === 'shot' && ORIGINAL_W[c.id]
+    ? { base: v.src.replace('/img/proyectos/', '').replace(/\.webp$/, ''), alt: v.alt[lang], w: ORIGINAL_W[c.id], h: c.id === 'jups' ? 1080 : 900 }
+    : null;
+  return {
+    id: c.id,
+    ...e,
+    role: c.meta.role[lang],
+    stack: c.tags.slice(0, 6),
+    href: caseHref(c),
+    linkLabel: tx('Leer el caso', 'Read the case'),
+    shot,
+  };
+});
+
+---
+<section id="casos" aria-labelledby="gallery-title">
+  <div class="gallery">
+    <h2 id="gallery-title">{tx('Proyectos','Selected')} <span>{tx('seleccionados','projects')}</span></h2>
+    <button class="deck" hidden aria-expanded="false" aria-controls="gallery-content">
+      <span class="cards" aria-hidden="true">
+        {projects.map(p => p.shot ?
+          <img src={`/img/proyectos/${p.shot.base}-720.webp`} loading="lazy" alt="" /> :
+          p.id === 'darsi' ? <span class="mobile-cover">{['pregunta','inicio','fuente'].map(frame =>
+            <img src={`/img/proyectos/darsi-${frame}-435.webp`} loading="lazy" alt="" />)}</span> :
+            <span class="billing">Etecnic</span>)}
+      </span>
+      <span class="hint">{tx('Ver los seis proyectos','Explore all six projects')} ↗</span>
+    </button>
+    <div id="gallery-content">
+      <button class="close" hidden aria-label={tx('Cerrar galería','Close gallery')}>×</button>
+      <div class="thumbs" hidden role="group" aria-label={tx('Elegir proyecto','Choose a project')}>
+        {projects.map(p => <button aria-label={p.name} aria-controls={`project-${p.id}`}>
+          {p.shot ? <img src={`/img/proyectos/${p.shot.base}-720.webp`} loading="lazy" alt="" /> : p.name}
+        </button>)}
+      </div>
+      <div aria-live="polite">
+        {projects.map((p,i) => (
+          <article id={`project-${p.id}`}>
+            <div class="visual">
+              {p.shot ? <img src={`/img/proyectos/${p.shot.base}.webp`} srcset={srcsetOf(p.shot.base,p.shot.w)} sizes={p.sizes} width={p.shot.w} height={p.shot.h} loading="lazy" decoding="async" alt={p.shot.alt} /> :
+                p.id === 'darsi' ? <div class="phones">
+                  {['pregunta','inicio','fuente'].map((frame,j) => <DarsiPhone frame={frame} sizes="210px" alt={[tx('Pregunta y opciones','Question and choices'),tx('Inicio de Darsi','Darsi home'),tx('Explicación y fuente','Explanation and source')][j]} />)}
+                </div> :
+                <div class="billing"><small>{p.placeholder?.note}</small><strong>9</strong>{tx('idiomas de facturación','invoice languages')}<small>{p.placeholder?.title}</small></div>}
+            </div>
+            <div class="copy">
+              <small>0{i+1} / 06 · {p.focus}</small>
+              <h3>{p.name}</h3>
+              <p>{p.problem}</p>
+              <p class="role">{p.role}</p>
+              <ul role="list">{p.stack.map(tag => <li>{tag}</li>)}</ul>
+              <a class="pill primary" href={p.href}>{p.linkLabel} <span class="sr-only">{p.name}</span> →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const gallery = document.querySelector<HTMLElement>('.gallery')!;
+  const deck = gallery.querySelector<HTMLButtonElement>('.deck')!;
+  const panel = gallery.querySelector<HTMLElement>('#gallery-content')!;
+  const close = gallery.querySelector<HTMLButtonElement>('.close')!;
+  const thumbs = gallery.querySelector<HTMLElement>('.thumbs')!;
+  const choices = Array.from(thumbs.querySelectorAll('button'));
+  const articles = gallery.querySelectorAll('article');
+  const select = (index: number) => {
+    articles.forEach((card,i) => {
+      card.hidden = i !== index;
+      choices[i].setAttribute('aria-pressed', String(i === index));
+    });
+  };
+  const toggle = (open: boolean) => {
+    panel.hidden = !open;
+    deck.hidden = open;
+    gallery.classList.toggle('open',open);
+    deck.setAttribute('aria-expanded',String(open));
+    if (open) select(0);
+    (open ? choices[0] : deck).focus({preventScroll:true});
+    gallery.scrollIntoView({block:'center', behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'});
+    window.dispatchEvent(new Event('resize'));
+  };
+  choices.forEach((button,i) => button.addEventListener('click',()=>select(i)));
+  gallery.addEventListener('keydown',event=>{
+    if (panel.hidden) return;
+    if (event.key === 'Escape') toggle(false);
+    const step = ['ArrowLeft','ArrowUp'].includes(event.key) ? -1 : ['ArrowRight','ArrowDown'].includes(event.key) ? 1 : 0;
+    if (!step || !thumbs.contains(event.target as Node)) return;
+    event.preventDefault();
+    const next = (choices.indexOf(document.activeElement as HTMLButtonElement)+step+choices.length)%choices.length;
+    choices[next].focus();
+    select(next);
+  });
+  deck.addEventListener('click',()=>toggle(true));
+  close.addEventListener('click',()=>toggle(false));
+  panel.hidden = true;
+  deck.hidden = close.hidden = thumbs.hidden = false;
+</script>
+<style>
+  [hidden] { display:none!important; }
+  #casos { min-height:100svh; display:grid; place-items:center; padding:6rem 0; scroll-margin-top:-85px; }
+  .gallery { width:min(92%,1330px); text-align:center; }
+  h2,h3 { margin:0; font:500 clamp(2.125rem,3.8vw,3.75rem)/1.07 var(--sans); letter-spacing:-.045em; text-transform:uppercase; }
+  h2 span { display:block; color:#68686c; }
+  .open h2 { position:absolute; width:1px; height:1px; overflow:hidden; }
+  button { color:inherit; border:0; padding:0; background:none; cursor:pointer; font:inherit; }
+  .deck { display:block; margin:clamp(2rem,4vw,3.6rem) auto 0; width:min(76vw,435px); border-radius:1rem; }
+  .cards { position:relative; display:block; aspect-ratio:16/9; }
+  .cards > * { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:1rem; box-shadow:0 12px 30px -15px #10101b99; transition:transform .32s var(--ease); }
+  .cards > :first-child { z-index:6; }
+  .cards > :nth-child(2) { z-index:5; transform:translate(-3%,-5%) rotate(-4deg); }
+  .cards > :nth-child(3) { z-index:4; transform:translate(4%,-3%) rotate(5deg); }
+  .cards > :nth-child(4) { z-index:3; transform:translate(7%,3%) rotate(8deg); }
+  .cards > :nth-child(5) { z-index:2; transform:translate(-8%,2%) rotate(-8deg); }
+  .cards > :last-child { transform:translate(-1%,-7%) rotate(-2deg); }
+  .deck:is(:hover,:focus-visible) .cards > :first-child { transform:translateY(-5%) scale(1.025); }
+  .deck:is(:hover,:focus-visible) .cards > :nth-child(4) { transform:translate(10%,4%) rotate(12deg); }
+  .deck:is(:hover,:focus-visible) .cards > :nth-child(5) { transform:translate(-10%,4%) rotate(-12deg); }
+  .mobile-cover { display:flex; gap:4%; align-items:start; justify-content:center; overflow:hidden; background:#0c615e; }
+  .mobile-cover img { width:27%; margin-top:9%; border-radius:16% / 8%; }
+  .mobile-cover img:nth-child(2) { margin-top:3%; }
+  .hint,small { font:400 .78rem/1.5 var(--mono); text-transform:uppercase; }
+  .hint { display:block; margin-top:3rem; color:var(--mut); }
+  #gallery-content { position:relative; text-align:left; }
+  .open #gallery-content { display:grid; grid-template-columns:10% 1fr; gap:2.2%; align-items:center; }
+  .close { position:absolute; right:0; top:-54px; width:44px; height:44px; border:1px solid #999; border-radius:50%; font-size:1.6rem; }
+  .close:hover { background:var(--sage); }
+  .thumbs { display:grid; gap:.6rem; }
+  .thumbs button { aspect-ratio:16/9; min-height:44px; border-radius:8px; overflow:hidden; background:#0c615e; color:white; font-size:clamp(.75rem,1.3vw,1.1rem); transition:transform .2s; }
+  .thumbs button:nth-child(3) { background:var(--pine); }
+  .thumbs button:is(:hover,[aria-pressed=true]) { transform:scale(1.055); }
+  .thumbs button[aria-pressed=true] { outline:2px solid var(--pine); outline-offset:2px; }
+  .thumbs button:focus-visible { outline:3px solid var(--ink); outline-offset:4px; }
+  .thumbs img { width:100%; height:100%; object-fit:cover; display:block; }
+  article { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); align-items:center; gap:4%; margin:4rem 0; }
+  .open article { margin:0; }
+  .visual { border-radius:1.1rem; overflow:hidden; box-shadow:0 20px 36px -18px #13152266; }
+  .visual > img { display:block; width:100%; height:auto; }
+  .phones { background:#0c615e; display:grid; grid-template-columns:repeat(3,1fr); padding:6% 5%; gap:4%; --yaw:-10deg; --roll:0deg; }
+  .billing { display:grid; align-content:center; text-align:center; background:var(--pine); color:white; font-size:1.5rem; aspect-ratio:1.6; }
+  .billing strong { font:500 clamp(4rem,9vw,9rem)/1 var(--sans); }
+  .billing small { margin:.6rem; }
+  .copy small { color:var(--pine); }
+  h3 { font-size:clamp(2rem,3.4vw,3.4rem); margin:.6rem 0; }
+  p { line-height:1.45; }
+  .role { color:var(--mut); font-size:.94rem; }
+  ul { display:flex; flex-wrap:wrap; gap:.35rem; padding:0; margin:1.2rem 0; }
+  li { list-style:none; font:400 .74rem var(--mono); border:1px solid #98989d; border-radius:2rem; padding:.25rem .55rem; }
+  @media(prefers-reduced-motion:no-preference) {
+    .open .visual { animation:expand .45s var(--ease); }
+    .open .copy,.open .thumbs { animation:slide .38s var(--ease); }
+    @keyframes expand { from { transform:scale(.88); clip-path:inset(5% round 20px); } to { transform:none; clip-path:inset(0 round 16px); } }
+    @keyframes slide { from { opacity:.4; transform:translateY(14px); } }
+  }
+  @media(max-width:900px) {
+    .open #gallery-content,article { display:flex; flex-direction:column; align-items:stretch; gap:1.35rem; }
+    .thumbs { grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; margin-top:8px; }
+    .thumbs button { width:100%; font-size:.68rem; }
+    .copy p,.copy ul { margin:.65rem 0; }
+    .close { top:-46px; }
+  }
+</style>

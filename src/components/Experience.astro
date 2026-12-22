@@ -1,0 +1,110 @@
+---
+import { PERSON, type Lang } from '../content/site';
+const { lang } = Astro.props as { lang: Lang };
+const es = lang === 'es';
+const tx = (a: string, b: string) => (es ? a : b);
+
+// Datos sacados del CV (public/cv). Los clientes de Etecnic no se nombran.
+const stats = [
+  { n: 17, label: tx('meses con código en producción', 'months shipping to production') },
+  { n: 9, label: tx('idiomas en las facturas que genero', 'languages in the invoices I generate') },
+  { n: 107, label: tx('pruebas automáticas en Zellige y CineFlow', 'automated tests across Zellige and CineFlow') },
+];
+const jobs = [
+  {
+    when: tx('mar. 2026 – hoy', 'Mar 2026 – now'), now: true,
+    role: tx('Programador full-stack', 'Full-stack developer'), org: tx('Etecnic · contrato indefinido', 'Etecnic · permanent contract'),
+    points: [
+      tx('Backoffice con API en Ruby on Rails y MongoDB, y frontend en React.', 'Back office with a Ruby on Rails API on MongoDB and a React frontend.'),
+      tx('Endpoints REST con permisos por rol, cubiertos con pruebas en RSpec.', 'REST endpoints with role-based permissions, covered by RSpec tests.'),
+      tx('Facturación de principio a fin: nueve idiomas y PDF desde plantillas HTML y CSS generados en CI.', 'Invoicing end to end: nine languages and PDFs rendered from HTML and CSS templates in CI.'),
+    ],
+  },
+  {
+    when: tx('jul. 2025 – mar. 2026', 'Jul 2025 – Mar 2026'),
+    role: tx('Desarrollador backend en prácticas', 'Backend developer intern'), org: 'Etecnic',
+    points: [
+      tx('Emails transaccionales en varios idiomas y marca por dominio con requisitos fiscales como VeriFactu.', 'Transactional emails in several languages and per-domain branding with tax rules such as VeriFactu.'),
+      tx('Flujo de equipo real: ramas, code review, pruebas obligatorias y despliegues por entornos.', 'Real team workflow: branches, code review, mandatory tests and staged deployments.'),
+    ],
+  },
+  {
+    when: tx('ene. – may. 2024', 'Jan – May 2024'),
+    role: tx('Técnico informático en prácticas', 'IT technician intern'), org: 'The British School of Costa Daurada',
+    points: [tx('Soporte de sistemas y redes con Windows Server, Linux y Office 365.', 'Systems and network support with Windows Server, Linux and Office 365.')],
+  },
+];
+const studies = [
+  { when: tx('desde feb. 2027', 'from Feb 2027'), t: tx('Grado en Ingeniería Informática', 'BSc in Computer Engineering'), s: 'Universitat Oberta de Catalunya (UOC)' },
+  { when: '2024 – 2026', t: tx('CFGS Desarrollo de Aplicaciones Web', 'Higher VET Diploma in Web Application Development'), s: 'Institut Francesc Vidal i Barraquer' },
+  { when: '2022 – 2024', t: tx('CFGM Sistemas Microinformáticos y Redes', 'VET Diploma in Microcomputer Systems and Networks'), s: tx('Matrícula de honor', 'With honours') },
+  { when: '2025', t: 'Full Stack Web Development', s: tx('Amazon, en Coursera', 'Amazon, on Coursera'), href: 'https://coursera.org/verify/1SUXINCID97O' },
+];
+---
+<section id="experiencia" class="xp" aria-labelledby="xp-title">
+  <div class="wrap">
+    <h2 id="xp-title" data-reveal>{tx('Experiencia', 'Experience')}</h2>
+    <ul class="stats" role="list">
+      {stats.map((s) => <li><strong data-count={s.n}>{s.n}</strong><span>{s.label}</span></li>)}
+    </ul>
+    <ol class="jobs" role="list">
+      {jobs.map((j) => (
+        <li class="job">
+          <p class="when">{j.when}{j.now && <span class="now">{tx('Actual', 'Current')}</span>}</p>
+          <div>
+            <h3>{j.role}</h3>
+            <p class="org">{j.org}</p>
+          </div>
+          <ul role="list">{j.points.map((p) => <li>{p}</li>)}</ul>
+        </li>
+      ))}
+    </ol>
+    <h3 class="sub">{tx('Estudios', 'Education')}</h3>
+    <ol class="studies" role="list">
+      {studies.map((s) => (
+        <li>
+          <p class="when">{s.when}</p>
+          <p class="t">{s.t}</p>
+          <p class="s">{s.s}{s.href && <> · <a href={s.href}>{tx('Verificar', 'Verify')}<span class="sr-only"> {s.t}</span> ↗</a></>}</p>
+        </li>
+      ))}
+    </ol>
+    <a class="pill primary cv" href={PERSON.cv[lang]} download>{tx('Descargar CV completo', 'Download full CV')} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+<style>
+  .xp { padding: clamp(4.5rem, 9vw, 8rem) 0; }
+  h2 { margin: 0; font: 500 clamp(2.125rem, 3.8vw, 3.42rem)/1 var(--sans); letter-spacing: -.045em; text-transform: uppercase; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: clamp(2rem, 4vw, 3.5rem) 0; padding: 0; list-style: none; }
+  .stats li { border-top: 1px solid var(--ink); padding-top: 1rem; }
+  .stats strong { display: block; font: 500 clamp(3.4rem, 8vw, 7.5rem)/.9 var(--sans); letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+  .stats span { display: block; margin-top: .6rem; font: 400 .8rem/1.45 var(--mono); color: var(--mut); text-transform: uppercase; max-width: 26ch; }
+  .jobs, .studies { margin: 0; padding: 0; list-style: none; }
+  .job { display: grid; grid-template-columns: minmax(9rem, .55fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 1rem clamp(1.5rem, 4vw, 3.5rem); padding: clamp(1.3rem, 2.6vw, 2rem) 0; border-top: 1px solid var(--rule); transition: background-color .25s; }
+  .when { margin: .3rem 0 0; font: 400 .8rem/1.4 var(--mono); color: var(--mut); text-transform: uppercase; }
+  .now { display: inline-block; margin-inline-start: .6rem; padding: .1rem .5rem; border-radius: 1rem; background: var(--pine); color: white; font-size: .7rem; }
+  h3 { margin: 0; font: 500 clamp(1.35rem, 2.1vw, 1.9rem)/1.1 var(--sans); letter-spacing: -.035em; }
+  .org { margin: .35rem 0 0; color: var(--mut); }
+  .job ul { margin: 0; padding: 0; list-style: none; }
+  .job ul li { position: relative; padding-left: 1rem; margin-bottom: .5rem; font-size: .95rem; line-height: 1.45; }
+  .job ul li::before { content: ''; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--pine); }
+  .sub { margin: clamp(3rem, 6vw, 4.5rem) 0 0; padding-bottom: 1rem; font: 400 .8rem var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--pine); }
+  .studies { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .studies li { border-top: 1px solid var(--rule); padding-top: 1rem; }
+  .studies p { margin: 0; }
+  .t { margin: .45rem 0 .3rem !important; font: 500 1.08rem/1.25 var(--sans); letter-spacing: -.02em; }
+  .s { font-size: .9rem; color: var(--mut); }
+  .s a { text-decoration: underline; text-underline-offset: .2em; color: var(--ink); display: inline-flex; min-height: 44px; align-items: center; }
+  .cv { margin-top: 2.5rem; }
+  @media (max-width: 900px) {
+    .job { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+    .studies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    .stats li { display: flex; align-items: baseline; gap: 1rem; }
+    .stats strong { font-size: 3.4rem; min-width: 2.2ch; }
+    .stats span { margin-top: 0; }
+    .studies { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

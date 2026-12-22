@@ -1,0 +1,52 @@
+---
+import { PERSON, type Lang } from '../content/site';
+const { lang } = Astro.props as { lang: Lang };
+const es = lang === 'es';
+const focus = es
+  ? 'No solo hago que tu app o tu web funcione. Convierto tu idea en un producto real, de la base de datos a la pantalla.'
+  : 'I don’t stop at making your app or website work. I turn your idea into a real product, from the database to the screen.';
+---
+<section class="manifesto" id="enfoque" aria-label={es ? 'Enfoque' : 'Approach'}>
+  <div class="focus-stage">
+    <p>{focus.split(' ').map(word => <><span data-word>{word}</span>{' '}</>)}</p>
+  </div>
+</section>
+<section class="about" id="sobre-mi" aria-labelledby="approach">
+  <img src="/img/granada.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" />
+  <div class="about-copy">
+    <h2 id="approach" data-reveal>{es ? 'Sobre mí' : 'About me'}</h2>
+    <p>{es ? 'Soy Ayman, desarrollador full-stack en Tarragona. En Etecnic trabajo en el software que usan los operadores de puntos de recarga. Una de mis tareas es que cada factura salga en el idioma del cliente y con su marca.' : 'I’m Ayman, a full-stack developer based in Tarragona. At Etecnic I work on software for EV charging operators. Part of my job is making sure each customer gets invoices in their language and with their branding.'}</p>
+    <p>{es ? 'En tu equipo puedo trabajar en una API con Rails, escribir las pruebas y conectar la interfaz en React. Fuera del trabajo estoy aprendiendo a publicar Darsi, mi app móvil hecha con Expo.' : 'I can work on a Rails API, write the tests and connect it to a React interface. Outside work, I’m learning how to release Darsi, my mobile app built with Expo.'}</p>
+    <div class="links">
+      <a class="pill" href={PERSON.github}>GitHub ↗</a>
+      <a class="pill" href={PERSON.linkedin}>LinkedIn ↗</a>
+      <a class="pill" href={'mailto:' + PERSON.email}>{es ? 'Escríbeme' : 'Email me'} ↗</a>
+    </div>
+  </div>
+  <small>{es ? 'De viaje · Granada' : 'Travels · Granada'}</small>
+</section>
+<style>
+  .manifesto,.about { background:var(--ink); color:white; }
+  .focus-stage { min-height:82svh; display:grid; place-items:center; padding:5rem 6vw; }
+  .focus-stage p { font:500 clamp(1.5rem,2.5vw,2.5rem)/1.08 var(--sans); text-transform:uppercase; letter-spacing:-.035em; max-width:50ch; margin:0; text-wrap:balance; }
+  @media(prefers-reduced-motion:no-preference) {
+    :global(html.motion) .manifesto { min-height:156svh; }
+    :global(html.motion) .focus-stage { position:sticky; top:0; min-height:100svh; }
+  }
+  .about { min-height:100svh; position:relative; isolation:isolate; display:grid; align-items:center; padding:7rem 6vw 7rem 54%; overflow:clip; }
+  .about img,.about::before { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:30% center; z-index:-2; }
+  .about::before { content:''; z-index:-1; background:linear-gradient(90deg,transparent 15%,#10131b36 32%,#10131bd9 55%,#10131bf5); }
+  .about-copy { max-width:29rem; }
+  h2 { font:500 clamp(2.125rem,3.8vw,3.75rem)/.95 var(--sans); text-transform:uppercase; letter-spacing:-.045em; margin:0 0 1.4rem; }
+  .about p { font-size:1rem; line-height:1.55; margin:0 0 1rem; color:#f1f1f3; }
+  .links { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:2rem; }
+  .links a { border-color:#ffffff80; font-size:.9rem; font-weight:500; }
+  .links a:hover { color:var(--ink); }
+  small { position:absolute; bottom:2rem; left:5vw; background:#18181bda; padding:.45rem .8rem; border-radius:1rem; font:400 .76rem var(--mono); text-transform:uppercase; }
+  @media(max-width:760px) {
+    .about { padding:43svh 6vw 4rem; }
+    .about img { height:54svh; }
+    .about::before { background:linear-gradient(transparent 22svh,var(--ink) 53svh); }
+    small { bottom:auto; top:5.5rem; }
+  }
+</style>

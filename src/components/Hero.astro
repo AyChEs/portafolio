@@ -1,0 +1,77 @@
+---
+import { PERSON, type Lang } from '../content/site';
+const { lang } = Astro.props as { lang: Lang };
+const es = lang === 'es';
+---
+<section class="opening" id="inicio" aria-labelledby="nombre">
+  <div class="cover">
+    <div class="machine" aria-hidden="true">
+      <picture><source media="(max-width: 520px)" srcset="/img/terminal-480.webp"/><img src="/img/terminal-880.webp" srcset="/img/terminal-480.webp 480w, /img/terminal-880.webp 880w, /img/terminal-1350.webp 1350w" sizes="(max-width:760px) 85vw, 56vw" width="1024" height="1024" fetchpriority="high" alt=""/></picture>
+    </div>
+    <div class="mast">
+      <span>Tarragona, {es ? 'España' : 'Spain'}</span>
+      <span class="available">{es ? 'Disponible' : 'Open to work'}</span>
+    </div>
+    <div class="intro">
+      <h1 id="nombre">Ayman<br/>Charoui<span>.</span></h1>
+      <p class="role">{es ? 'Desarrollador full-stack junior' : 'Junior full-stack developer'}</p>
+      <p class="value">{es ? 'Trabajo con Rails y React en Etecnic. Me puedes confiar una funcionalidad web, desde la API hasta la interfaz.' : 'I work with Rails and React at Etecnic. I can take a feature from the first API endpoint to the screen your customers use.'}</p>
+      <p class="location">{es ? 'Remoto en España · Híbrido Tarragona / Barcelona' : 'Remote in Spain · Hybrid Tarragona / Barcelona'}</p>
+      <div class="actions">
+        <a class="pill primary" href="#casos">{es ? 'Ver proyectos' : 'View projects'} <span aria-hidden="true">↓</span></a>
+        <a class="pill" href={PERSON.cv[lang]} download>{es ? 'Descargar CV' : 'Download CV'} <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="social">
+        <a href={PERSON.github}>GitHub ↗</a><a href={PERSON.linkedin}>LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .opening { background:var(--ink); color:var(--ink); }
+  .cover { min-height:max(690px, 100svh); position:relative; isolation:isolate; display:grid; align-items:center; overflow:clip; padding:7.5rem 4vw 6rem; background:linear-gradient(115deg,#efefee 22%,#c5c5c5 54%,#bdbdbd); }
+  .cover::after { content:''; position:absolute; inset:0; z-index:-1; background: url('/img/paper-grain.webp'), radial-gradient(ellipse 66% 21% at 70% 106%,#0c15ff 5%,#2839ffbf 42%,transparent 99%); pointer-events:none; }
+  .mast,.location,.social { font:400 clamp(.73rem,.93vw,.93rem)/1.4 var(--mono); text-transform:uppercase; }
+  .mast { position:absolute; inset:2rem 4vw auto; display:flex; justify-content:space-between; }
+  .available::before { content:''; display:inline-block; background:#2129d8; width:.65em; height:.65em; border-radius:50%; margin-right:.6em; }
+  .machine { position:absolute; right:-1.6vw; top:50%; width:min(57vw,95svh); transform:translateY(-46%); z-index:-2; mask-image:linear-gradient(to right,transparent,#000 6%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 97%,transparent); mask-composite:intersect; }
+  .machine img { display:block; width:100%; }
+  h1 { font:510 min(8.35vw,15svh)/.92 var(--sans); text-transform:uppercase; letter-spacing:-.058em; margin:0 0 .24em -.045em; }
+  h1 span { color:var(--pine); }
+  .role { font-size:clamp(1.35rem,2.1vw,2.6rem); font-weight:520; line-height:1.04; letter-spacing:-.055em; margin:0; }
+  .value { font-size:clamp(1rem,1.3vw,1.32rem); line-height:1.32; max-width:min(42vw,45ch); margin:.85rem 0; letter-spacing:-.018em; }
+  .location { max-width:42vw; font-size:clamp(.7rem,.82vw,.88rem); }
+  .actions,.social { display:flex; gap:.6rem; flex-wrap:wrap; }
+  .actions { margin-top:1.4rem; }
+  .social { gap:1.5rem; margin-top:.4rem; }
+  .social a { display:flex; align-items:center; min-height:44px; }
+  .social a:hover { text-decoration:underline; text-underline-offset:4px; }
+  @media(max-width:760px) {
+    .cover { display:flex; flex-direction:column; padding:5.7rem 5vw 0; align-items:stretch; min-height:auto; background:linear-gradient(#efefee 40%,#ccc); }
+    .mast { position:static; margin-bottom:1.4rem; }
+    h1 { font-size:16vw; }
+    .value,.location { max-width:42ch; }
+    .location { font-size:.71rem; }
+    .actions { margin-top:1rem; gap:.4rem; }
+    .actions a { font-size:.88rem; padding-inline:.8rem; }
+    .machine { position:relative; top:auto; right:auto; width:min(88vw,430px); order:2; margin:-.5rem auto -7vw; transform:none; }
+    .cover::after { background:url('/img/paper-grain.webp'),radial-gradient(ellipse 80% 10% at 60% 100%,#2631ff,transparent); }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .opening.enter .intro > :not(h1) { animation: rise .55s .24s var(--ease) backwards; }
+    .opening.enter .actions { animation-delay:.36s; }
+    @keyframes rise { from { transform:translateY(16px); opacity:.5; } }
+    .opening.enter .cover { animation:open-cover .65s cubic-bezier(.77,0,.18,1) both; }
+    @keyframes open-cover { from { clip-path:inset(2% 41% 92% round 40px); } to { clip-path:inset(0 round 0); } }
+  }
+</style>
+<script is:inline>
+  try {
+    const cover = document.querySelector('.opening');
+    if (!sessionStorage.getItem('intro') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      sessionStorage.setItem('intro', '1');
+      cover.classList.add('enter');
+      cover.addEventListener('focusin', () => cover.classList.remove('enter'));
+    }
+  } catch {}
+</script>

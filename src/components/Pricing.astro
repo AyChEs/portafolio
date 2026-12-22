@@ -1,0 +1,244 @@
+---
+import type { Lang } from '../content/site';
+const { lang } = Astro.props as { lang: Lang };
+const es = lang === 'es';
+const tx = (a: string, b: string) => (es ? a : b);
+
+// Precios de partida, sin IVA. Están por debajo de la media española de 2026 (landing 600–1.500 €,
+// web corporativa 800–2.500 €, 35–75 €/h en desarrollo) porque es mi primera etapa como freelance.
+const plans = [
+  {
+    id: 'landing', tab: 'Landing', name: tx('Landing page', 'Landing page'), price: '490', unit: '',
+    meta: [tx('1 página', '1 page'), tx('2 rondas de ajustes', '2 rounds of changes')],
+    includes: [
+      tx('Diseño a medida a partir de tu marca.', 'Custom design based on your brand.'),
+      tx('Versión móvil rápida y accesible.', 'Fast, accessible mobile version.'),
+      tx('Formulario de contacto con protección antispam.', 'Contact form with spam protection.'),
+      tx('SEO básico: títulos, descripciones y vista previa al compartir.', 'Basic SEO: titles, descriptions and share previews.'),
+      tx('Publicación en tu dominio.', 'Published on your domain.'),
+    ],
+  },
+  {
+    id: 'web', tab: tx('Web de negocio', 'Business site'), name: tx('Web de negocio', 'Business website'), price: '950', unit: '',
+    meta: [tx('Hasta 5 páginas', 'Up to 5 pages'), tx('1 o 2 idiomas', '1 or 2 languages')],
+    includes: [
+      tx('Todo lo que incluye la landing.', 'Everything in the landing page.'),
+      tx('Hasta cinco páginas, como servicios, equipo o contacto.', 'Up to five pages, such as services, team or contact.'),
+      tx('Segundo idioma: español, catalán o inglés.', 'A second language: Spanish, Catalan or English.'),
+      tx('Paso del contenido de tu web anterior.', 'Content moved over from your old site.'),
+      tx('2 rondas de ajustes.', '2 rounds of changes.'),
+    ],
+  },
+  {
+    id: 'app-web', tab: tx('App web', 'Web app'), name: tx('Aplicación web a medida', 'Custom web app'), price: '2.400', unit: '',
+    meta: [tx('Primera versión', 'First version'), tx('Usuarios y base de datos', 'Accounts and database')],
+    includes: [
+      tx('Usuarios con roles y permisos.', 'User accounts with roles and permissions.'),
+      tx('Base de datos PostgreSQL o MySQL.', 'PostgreSQL or MySQL database.'),
+      tx('Panel para gestionar los datos.', 'An admin panel to manage the data.'),
+      tx('Pagos con Stripe, si los necesitas.', 'Stripe payments, if you need them.'),
+      tx('Pruebas automáticas en las partes críticas.', 'Automated tests on the critical parts.'),
+    ],
+  },
+  {
+    id: 'app-movil', tab: tx('App móvil', 'Mobile app'), name: tx('App móvil', 'Mobile app'), price: '2.900', unit: '',
+    meta: ['iOS + Android', tx('Primera versión', 'First version')],
+    includes: [
+      tx('Una sola base de código para iOS y Android, con Expo.', 'One codebase for iOS and Android, built with Expo.'),
+      tx('Inicio de sesión y datos con Supabase.', 'Sign-in and data with Supabase.'),
+      tx('Versión de prueba en tu móvil durante el desarrollo.', 'A test build on your phone during development.'),
+      tx('Preparación de la ficha y el envío a App Store y Google Play.', 'Store listing and submission prepared for the App Store and Google Play.'),
+      tx('Las cuentas de desarrollador de las tiendas corren a tu cargo.', 'Store developer accounts are paid by you.'),
+    ],
+  },
+  {
+    id: 'mejoras', tab: tx('Mejoras', 'Fixes'), name: tx('Mantenimiento y mejoras', 'Maintenance and fixes'), price: '30', unit: tx('/ hora', '/ hour'),
+    meta: [tx('Sin permanencia', 'No minimum term'), tx('Webs ya existentes', 'Existing sites')],
+    includes: [
+      tx('Corrección de errores.', 'Bug fixes.'),
+      tx('Nuevas funciones en Rails, Laravel, Spring o React.', 'New features in Rails, Laravel, Spring or React.'),
+      tx('Revisión de accesibilidad con informe y arreglos.', 'Accessibility review with a report and fixes.'),
+      tx('Actualización de dependencias.', 'Dependency updates.'),
+      tx('Te digo las horas estimadas antes de empezar.', 'I estimate the hours before I start.'),
+    ],
+  },
+];
+---
+<section id="tarifas" class="fees" aria-labelledby="fees-title">
+  <div class="intro" aria-hidden="true">
+    <div class="intro-row">
+      <p class="w l">{tx('Tarifas', 'Pricing')}</p>
+      <div class="media">
+        <img src="/img/proyectos/lacomu-portada-1080.webp" alt="" loading="lazy" decoding="async" />
+        <img src="/img/proyectos/zellige-portada-1080.webp" alt="" loading="lazy" decoding="async" />
+        <img src="/img/proyectos/jups-portada-1080.webp" alt="" loading="lazy" decoding="async" />
+      </div>
+      <p class="w r">{tx('claras', 'upfront')}</p>
+    </div>
+  </div>
+  <div class="fees-body">
+    <div class="wrap">
+      <h2 id="fees-title">{tx('Tarifas', 'Pricing')}</h2>
+      <div class="folder">
+        <div class="tabs" role="tablist" aria-label={tx('Tipo de proyecto', 'Project type')} hidden>
+          <span class="tab-indicator" aria-hidden="true"></span>
+          {plans.map((p, i) => <button type="button" role="tab" id={`tab-${p.id}`} aria-controls={`plan-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{p.tab}</button>)}
+        </div>
+        {plans.map((p) => (
+          <div class="plan" id={`plan-${p.id}`} role="tabpanel" aria-labelledby={`tab-${p.id}`}>
+            <div class="price">
+              <h3>{p.name}</h3>
+              <small>{p.unit ? tx('Tarifa', 'Rate') : tx('Desde', 'From')}</small>
+              <p class="amount"><strong>{p.price} €</strong> <span>{p.unit} + IVA</span></p>
+              <ul class="plan-meta" role="list">{p.meta.map((m) => <li>{m}</li>)}</ul>
+              <a class="pill quote" href="#contacto" data-kind={p.name}>{tx('Pedir presupuesto', 'Get a quote')}<span class="sr-only">: {p.name}</span> <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="inc">
+              <small>{tx('Incluye', 'Includes')}</small>
+              <ul role="list">{p.includes.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          </div>
+        ))}
+        <p class="note">{tx('Precios sin IVA. El precio final depende del alcance, las integraciones y el plazo, y te lo doy cerrado antes de empezar.', 'Prices exclude VAT. The final price depends on scope, integrations and timeline, and I fix it with you before we start.')}</p>
+        <details class="why">
+          <summary>{tx('¿Por qué estos precios?', 'Why these prices?')}</summary>
+          <div class="why-body">
+            <p>{tx('Son precios de partida, pensados para mi primera etapa como freelance: por debajo de la media del mercado en España, a cambio de empezar a construir casos y referencias.', 'These are starting prices for my first stage as a freelancer: below the Spanish market average, in exchange for building up projects and references.')}</p>
+            <ul role="list">
+              <li>{tx('Una landing suele costar de 600 a 1.500 €, y una web corporativa de 800 a 2.500 € en España.', 'A landing page usually runs €600–1,500, and a business site €800–2,500 in Spain.')}</li>
+              <li>{tx('La tarifa media por hora en desarrollo es de unos 50 €; en perfiles junior-mid, de 25 a 45 €. La mía es de 30 €.', 'The average development rate is around €50/h; for junior-mid profiles, €25–45. Mine is €30.')}</li>
+              <li>{tx('Una primera versión de app freelance arranca sobre los 1.500 €; las agencias parten de unos 8.000 €.', 'A freelance first app version starts around €1,500; agencies start near €8,000.')}</li>
+            </ul>
+            <p class="src">{tx('Rangos de 2026 de ', '2026 ranges from ')}
+              <a href="https://bierzoseo.com/cuanto-cuesta-una-pagina-web/" rel="nofollow noopener">BierzoSEO</a>,
+              <a href="https://www.proposalforge.es/es/blog/cuanto-cobrar-pagina-web-2026" rel="nofollow noopener">ProposalForge</a> ({tx('datos de freelancermap', 'freelancermap data')}),
+              <a href="https://freelanceconnect.es/comunidad/cuanto-cobra-un-desarrollador-freelance-en-espana-en-2026-tarifas-por-especialidad/" rel="nofollow noopener">FreelanceConnect</a> {tx('y', 'and')}
+              <a href="https://www.adrianpozo.es/blog/cuanto-cuesta-crear-app-espana-2026" rel="nofollow noopener">Adrián Pozo</a>.
+            </p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('.fees');
+  if (root) {
+    const tablist = root.querySelector<HTMLElement>('[role=tablist]')!;
+    const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[role=tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role=tabpanel]'));
+    const indicator = tablist.querySelector<HTMLElement>('.tab-indicator');
+    // Indicador deslizante (patrón «tabs sliding» de transitions.dev): se mueve y se adapta al ancho de la pestaña activa.
+    const moveIndicator = (tab: HTMLButtonElement) => {
+      if (!indicator) return;
+      indicator.style.setProperty('--x', `${tab.offsetLeft}px`);
+      indicator.style.setProperty('--w', `${tab.offsetWidth}px`);
+      indicator.style.opacity = '1';
+    };
+    const select = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
+        if (on) moveIndicator(tab);
+      });
+      if (focus) tabs[index].focus();
+    };
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i)));
+    tablist.addEventListener('keydown', (event) => {
+      const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      const keys: Record<string, number> = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+      if (!(event.key in keys)) return;
+      event.preventDefault();
+      select((keys[event.key] + tabs.length) % tabs.length, true);
+    });
+    tablist.hidden = false;
+    root.classList.add('tabbed');
+    select(0);
+    // Recoloca el indicador si cambian el tamaño de la ventana o el ancho de las pestañas (p. ej. scroll horizontal en móvil).
+    const reposition = () => { const active = tabs.find((t) => t.getAttribute('aria-selected') === 'true'); if (active) moveIndicator(active); };
+    addEventListener('resize', reposition);
+    tablist.addEventListener('scroll', reposition, { passive: true });
+    if ('fonts' in document) document.fonts.ready.then(reposition);
+    // «Pedir presupuesto» rellena el campo del formulario con el tipo de proyecto.
+    root.querySelectorAll<HTMLAnchorElement>('a[data-kind]').forEach((link) => link.addEventListener('click', () => {
+      const field = document.querySelector<HTMLInputElement>('#contacto input[name=kind]');
+      if (field) field.value = link.dataset.kind ?? '';
+    }));
+  }
+</script>
+<style>
+  .fees { background: var(--ink); color: white; }
+  .intro { display: none; }
+  :global(html.motion) .intro { display: block; }
+  .intro-row { height: 100vh; display: grid; grid-template-columns: 1fr 14vw 1fr; align-items: center; gap: 2.5vw; padding: 0 4vw; overflow: hidden; position: relative; background: var(--paper); color: var(--ink); }
+  .w { margin: 0; font: 500 clamp(2.125rem, 3.8vw, 3.42rem)/1 var(--sans); letter-spacing: -.045em; text-transform: uppercase; position: relative; z-index: 1; }
+  .l { text-align: right; }
+  .r { color: #77777f; }
+  .w.l { grid-column: 1; } .w.r { grid-column: 3; }
+  .media { --dim: 0; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 14vw; height: 18.6vw; border-radius: 6px; overflow: hidden; }
+  .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .media::after { content: ''; position: absolute; inset: 0; background: var(--ink); opacity: var(--dim); }
+  .fees-body { position: relative; padding: clamp(4.5rem, 9vw, 8rem) 0; background: radial-gradient(ellipse 70% 45% at 50% 100%, #2129d855, transparent), var(--ink); }
+  h2 { margin: 0 0 1.5rem; font: 500 clamp(2.125rem, 3.8vw, 3.42rem)/1 var(--sans); letter-spacing: -.045em; text-transform: uppercase; }
+  .folder { max-width: 960px; }
+  .tabs { position: relative; display: flex; flex-wrap: nowrap; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-indicator {
+    position: absolute; left: 0; top: 0; height: 100%; width: var(--w, 0); opacity: 0;
+    transform: translateX(var(--x, 0)); border-radius: 14px 14px 0 0; background: #ffffff1f;
+    pointer-events: none; z-index: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tab-indicator { transition: transform .32s var(--ease), width .32s var(--ease), opacity .2s; }
+  }
+  [role=tab] {
+    position: relative; z-index: 1;
+    min-height: 44px; padding: 0 1rem; border: 0; border-radius: 14px 14px 0 0; cursor: pointer;
+    background: transparent; color: #b9b9c0; font: 400 .74rem var(--mono); text-transform: uppercase; letter-spacing: .04em;
+    transition: color .2s;
+  }
+  [role=tab]:hover { color: white; }
+  [role=tab][aria-selected=true] { color: white; }
+  [role=tab]:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+  .plan {
+    display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding: clamp(1.4rem, 3vw, 2.25rem); background: #ffffff14; border: 1px solid #ffffff1f; border-radius: 20px; backdrop-filter: blur(20px);
+  }
+  .plan + .plan { margin-top: 1rem; }
+  .tabbed .plan { border-top-left-radius: 0; }
+  .tabbed .plan + .plan { margin-top: 0; }
+  .plan[hidden] { display: none; }
+  :global(html.motion) .tabbed .plan:not([hidden]) { animation: plan-in .3s var(--ease); }
+  @keyframes plan-in { from { opacity: 0; transform: translateY(8px); } }
+  h3 { margin: 0 0 1.25rem; font: 500 1.35rem/1.1 var(--sans); letter-spacing: -.03em; }
+  small { display: block; font: 400 .74rem var(--mono); text-transform: uppercase; color: #c3c3ca; letter-spacing: .04em; }
+  .amount { margin: .2rem 0 .8rem; display: flex; align-items: baseline; gap: .5rem; }
+  .amount strong { font: 500 clamp(3rem, 6vw, 4.6rem)/1 var(--sans); letter-spacing: -.05em; }
+  .amount span { font: 400 .8rem var(--mono); color: #c3c3ca; }
+  .plan-meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: 0 0 1.6rem; padding: 0; list-style: none; font: 400 .76rem var(--mono); color: #dcdce2; }
+  .quote { background: white; color: var(--ink); border-color: white; }
+  @media (hover: hover) { .quote:hover { background: var(--sage); } }
+  .inc ul { margin: .6rem 0 0; padding: 0; list-style: none; }
+  .inc li { display: flex; gap: .7rem; align-items: baseline; padding: .7rem 0; border-bottom: 1px solid #ffffff1f; font-size: .95rem; line-height: 1.4; }
+  .inc li::before { content: '✓'; flex: none; display: grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 50%; border: 1px solid #ffffff66; font-size: .65rem; }
+  .note { margin: 1.25rem 0 0; font: 400 .76rem/1.6 var(--mono); color: #c3c3ca; max-width: 70ch; }
+  .why { margin: 1rem 0 0; max-width: 70ch; }
+  .why summary { cursor: pointer; display: inline-flex; min-height: 44px; align-items: center; gap: .5rem; font: 500 .9rem var(--sans); color: white; }
+  .why summary::marker { content: ''; }
+  .why summary::-webkit-details-marker { display: none; }
+  .why summary::before { content: '+'; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border: 1px solid #ffffff66; border-radius: 50%; font-size: .9rem; }
+  .why[open] summary::before { content: '\2013'; }
+  .why summary:focus-visible { outline: 2px solid white; outline-offset: 3px; border-radius: 6px; }
+  .why-body { padding: .3rem 0 0 .2rem; }
+  .why-body p, .why-body li { font: 400 .82rem/1.55 var(--mono); color: #c3c3ca; }
+  .why-body ul { margin: .6rem 0; padding-left: 1.1rem; }
+  .why-body li { margin-bottom: .35rem; }
+  .why-body .src a { color: #93C5FD; text-decoration: underline; text-underline-offset: .2em; }
+  @media (max-width: 760px) {
+    .plan { grid-template-columns: minmax(0, 1fr); }
+    .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    [role=tab] { flex: none; padding: 0 .8rem; }
+  }
+</style>
