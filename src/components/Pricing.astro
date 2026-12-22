@@ -81,6 +81,7 @@ const plans = [
       <h2 id="fees-title">{tx('Tarifas', 'Pricing')}</h2>
       <div class="folder">
         <div class="tabs" role="tablist" aria-label={tx('Tipo de proyecto', 'Project type')} hidden>
+          <span class="tab-indicator" aria-hidden="true"></span>
           {plans.map((p, i) => <button type="button" role="tab" id={`tab-${p.id}`} aria-controls={`plan-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{p.tab}</button>)}
         </div>
         {plans.map((p) => (
@@ -126,12 +127,21 @@ const plans = [
     const tablist = root.querySelector<HTMLElement>('[role=tablist]')!;
     const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[role=tab]'));
     const panels = Array.from(root.querySelectorAll<HTMLElement>('[role=tabpanel]'));
+    const indicator = tablist.querySelector<HTMLElement>('.tab-indicator');
+    // Indicador deslizante (patrón «tabs sliding» de transitions.dev): se mueve y se adapta al ancho de la pestaña activa.
+    const moveIndicator = (tab: HTMLButtonElement) => {
+      if (!indicator) return;
+      indicator.style.setProperty('--x', `${tab.offsetLeft}px`);
+      indicator.style.setProperty('--w', `${tab.offsetWidth}px`);
+      indicator.style.opacity = '1';
+    };
     const select = (index: number, focus = false) => {
       tabs.forEach((tab, i) => {
         const on = i === index;
         tab.setAttribute('aria-selected', String(on));
         tab.tabIndex = on ? 0 : -1;
         panels[i].hidden = !on;
+        if (on) moveIndicator(tab);
       });
       if (focus) tabs[index].focus();
     };
@@ -146,6 +156,11 @@ const plans = [
     tablist.hidden = false;
     root.classList.add('tabbed');
     select(0);
+    // Recoloca el indicador si cambian el tamaño de la ventana o el ancho de las pestañas (p. ej. scroll horizontal en móvil).
+    const reposition = () => { const active = tabs.find((t) => t.getAttribute('aria-selected') === 'true'); if (active) moveIndicator(active); };
+    addEventListener('resize', reposition);
+    tablist.addEventListener('scroll', reposition, { passive: true });
+    if ('fonts' in document) document.fonts.ready.then(reposition);
     // «Pedir presupuesto» rellena el campo del formulario con el tipo de proyecto.
     root.querySelectorAll<HTMLAnchorElement>('a[data-kind]').forEach((link) => link.addEventListener('click', () => {
       const field = document.querySelector<HTMLInputElement>('#contacto input[name=kind]');
@@ -168,14 +183,24 @@ const plans = [
   .fees-body { position: relative; padding: clamp(4.5rem, 9vw, 8rem) 0; background: radial-gradient(ellipse 70% 45% at 50% 100%, #2129d855, transparent), var(--ink); }
   h2 { margin: 0 0 1.5rem; font: 500 clamp(2.125rem, 3.8vw, 3.42rem)/1 var(--sans); letter-spacing: -.045em; text-transform: uppercase; }
   .folder { max-width: 960px; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 2px; }
+  .tabs { position: relative; display: flex; flex-wrap: nowrap; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-indicator {
+    position: absolute; left: 0; top: 0; height: 100%; width: var(--w, 0); opacity: 0;
+    transform: translateX(var(--x, 0)); border-radius: 14px 14px 0 0; background: #ffffff1f;
+    pointer-events: none; z-index: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tab-indicator { transition: transform .32s var(--ease), width .32s var(--ease), opacity .2s; }
+  }
   [role=tab] {
+    position: relative; z-index: 1;
     min-height: 44px; padding: 0 1rem; border: 0; border-radius: 14px 14px 0 0; cursor: pointer;
     background: transparent; color: #b9b9c0; font: 400 .74rem var(--mono); text-transform: uppercase; letter-spacing: .04em;
-    transition: background-color .2s, color .2s;
+    transition: color .2s;
   }
   [role=tab]:hover { color: white; }
-  [role=tab][aria-selected=true] { background: #ffffff14; color: white; }
+  [role=tab][aria-selected=true] { color: white; }
   [role=tab]:focus-visible { outline: 2px solid white; outline-offset: -4px; }
   .plan {
     display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3.5rem);

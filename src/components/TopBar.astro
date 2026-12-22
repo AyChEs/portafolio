@@ -29,7 +29,8 @@ const homeHref = home ? '#inicio' : ROUTES[lang].home;
       </div>
     </details>
     <div class="right">
-      <div class="lang" role="group" aria-label={es ? 'Idioma' : 'Language'}>
+      <div class={`lang lang-${lang}`} role="group" aria-label={es ? 'Idioma' : 'Language'}>
+        <span class="lang-pill" aria-hidden="true"></span>
         <a href={es ? homeHref : ROUTES.es.home} hreflang="es" lang="es" data-lang-switch="es" aria-current={es ? 'true' : undefined} aria-label="Español, ES">ES</a>
         <a href={es ? ROUTES.en.home : homeHref} hreflang="en" lang="en" data-lang-switch="en" aria-current={es ? undefined : 'true'} aria-label="English, EN">EN</a>
       </div>
@@ -60,11 +61,20 @@ const homeHref = home ? '#inicio' : ROUTES[lang].home;
   details[open] .expanded { display:block; font:400 .72rem var(--mono); text-transform:uppercase; color:#eee; }
 
   .right { display:flex; align-items:start; gap:5px; }
-  /* Selector de idioma siempre visible */
-  .lang { display:flex; align-items:center; padding:0 .25rem; gap:.1rem; }
-  .lang a { min-width:34px; min-height:44px; display:grid; place-items:center; border-radius:16px; font:600 .8rem var(--mono); color:#b7b7be; transition:color .2s,background .2s; }
-  .lang a:hover { color:white; }
-  .lang a[aria-current] { color:var(--ink); background:white; }
+  /* Selector de idioma: píldora deslizante compacta bajo el idioma activo */
+  .lang { position:relative; display:flex; align-items:center; padding:0 4px; gap:0; }
+  .lang a { position:relative; z-index:1; min-width:32px; min-height:44px; display:grid; place-items:center; border-radius:999px; font:600 .78rem var(--mono); color:#b7b7be; transition:color .22s; }
+  .lang a:hover { color:#e9e9ee; }
+  .lang a[aria-current] { color:var(--ink); }
+  .lang-pill {
+    position:absolute; top:7px; bottom:7px; left:4px; width:calc(50% - 4px);
+    border-radius:999px; background:white; box-shadow:0 1px 4px #0003; pointer-events:none; z-index:0;
+    transform:translateX(0);
+  }
+  .lang-en .lang-pill { transform:translateX(100%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .lang-pill { transition:transform .34s var(--ease); }
+  }
 
   .nav-contact { gap:.9rem; padding-right:6px; }
   .nav-contact span { background:#3846ff; border-radius:50%; width:32px; height:32px; display:grid; place-items:center; transition:transform .23s; font-size:1.2rem; }
@@ -111,9 +121,15 @@ const homeHref = home ? '#inicio' : ROUTES[lang].home;
       if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
     });
   }
+  const langGroup = document.querySelector<HTMLElement>('.lang');
   document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((link) => {
     link.addEventListener('click', () => {
       document.cookie = `lang=${link.dataset.langSwitch}; path=/; max-age=31536000; samesite=lax`;
+      // Desliza la píldora hacia el idioma elegido antes de navegar, para que el movimiento se vea.
+      if (langGroup) {
+        langGroup.classList.toggle('lang-en', link.dataset.langSwitch === 'en');
+        langGroup.classList.toggle('lang-es', link.dataset.langSwitch === 'es');
+      }
     });
   });
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-section-nav] .menu a[href^="#"]'));
